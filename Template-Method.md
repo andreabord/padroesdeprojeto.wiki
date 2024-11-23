@@ -49,7 +49,12 @@
 * Precisar adicionar novos comportamentos as subclasses sem alterar a classe base.
 * Precisa garantir que a estrutura geral de um algoritmo permaneça consistente, mesmo que partes específicas do algoritmo precisem ser alteradas ou estendidas.
 * Um algoritmo é complexo e pode ser dividido em várias etapas, onde algumas dessas etapas podem variar entre diferentes implementações. 
-* Necessita controlar a ordem de execução de diferentes etapas de um algoritmo. 
+* Necessita controlar a ordem de execução de diferentes etapas de um algoritmo.
+
+### Conclusão
+
+&nbsp;&nbsp; O padrão de projeto Template Method é um bom método para definir a estrutura básica de um algoritmo em uma classe abstrata, permitindo que subclasses implementem detalhes específicos sem alterar a estrutura geral. Ele resolve problemas comuns como a duplicação de código, garantindo consistência e facilitando a extensão do comportamento. A estrutura do Template Method envolve uma classe abstrata que define o método template, métodos abstratos que são implementados pelas subclasses e subclasses concretas que fornecem a funcionalidade específica. O Template Method é útil quando várias classes precisam executar uma sequência fixa de operações com implementações específicas para algumas etapas, garantindo que a estrutura geral do algoritmo permaneça consistente.
+
 
 ***
 
