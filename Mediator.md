@@ -91,7 +91,7 @@ curtains.adjust("open")
 
 ## Conclusão
 
-O padrão Mediator é uma solução eficaz para sistemas que exigem comunicação entre diversos componentes. Ao centralizar a interação entre os objetos em um único mediador, ele reduz o acoplamento entre eles, tornando o sistema mais modular e fácil de manter. Esse padrão é particularmente útil em cenários onde objetos precisam coordenar ações complexas sem depender uns dos outros diretamente, melhorando a organização e a flexibilidade do sistema como um todo.
+O padrão Mediator é uma solução eficaz para sistemas que exigem comunicação entre diversos componentes. Ao centralizar a interação entre os objetos em um único mediador, ele reduz o [acoplamento](https://pt.wikipedia.org/wiki/Acoplamento_(programa%C3%A7%C3%A3o_de_computadores)#:~:text=Em%20engenharia%20de%20software%2C%20acoplamento,for%C3%A7a%20das%20rela%C3%A7%C3%B5es%20entre%20m%C3%B3dulos.) entre eles, tornando o sistema mais modular e fácil de manter. Esse padrão é particularmente útil em cenários onde objetos precisam coordenar ações complexas sem depender uns dos outros diretamente, melhorando a organização e a flexibilidade do sistema como um todo.
 
 ## Referências
 
