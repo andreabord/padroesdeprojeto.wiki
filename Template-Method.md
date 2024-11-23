@@ -2,14 +2,17 @@
 
 ### Definição 
 
-O padrão de projeto Template Method é um padrão comportamental que define a estrutura básica de um algoritmo em uma classe abstrata, permitindo que as subclasses implementem detalhes específicos do algoritmo sem alterar sua estrutura geral. Este padrão é particularmente útil quando temos um algoritmo que deve ser executado em etapas bem definidas, mas algumas dessas etapas variam dependendo do contexto
+&nbsp;&nbsp; O padrão de projeto Template Method é um padrão comportamental que define a estrutura básica de um algoritmo em uma classe abstrata, permitindo que as subclasses implementem detalhes específicos do algoritmo sem alterar sua estrutura geral. Este padrão é particularmente útil quando temos um algoritmo que deve ser executado em etapas bem definidas, mas algumas dessas etapas variam dependendo do contexto
 
 ### Diagrama De Classes
+
+&nbsp;&nbsp; No diagrama, a classe `reportGenerator` define o método `generateReport()` como abstrato, indicando que as subclasses devem fornecer a implementação específica. A classe reportGenerator também define os métodos `fetchData()`, `processContent()`, e `formatReport()`, que são herdados pelas subclasses `Text Report` e `PDF Report`. Essas subclasses implementam os métodos herdados de acordo com suas necessidades específicas.
+
 ![241123_13h01m31s_screenshot](https://github.com/user-attachments/assets/e4660292-fb83-4bf0-98c4-49b1f03df997)
   
 ### Problema que o padrão objetiva resolver
 
-O Template Method resolve vários problemas comuns no desenvolvimento de software:
+&nbsp;&nbsp; O Template Method resolve vários problemas comuns no desenvolvimento de software:
 
 * **Evitar duplicação de código:** Reutiliza a estrutura geral do algoritmo, evitando a repetição de código em diferentes partes do sistema.
 * **Garantir consistência:** Assegura que diferentes implementações do algoritmo respeitem uma sequência lógica definida.
@@ -17,10 +20,10 @@ O Template Method resolve vários problemas comuns no desenvolvimento de softwar
 
 ### Solução
 
-O padrão Template Method define um "esqueleto" do algoritmo em uma classe abstrata, com métodos concretos (que não mudam) e métodos abstratos ou hooks (que podem ser sobrescritos pelas subclasses). Assim, subclasses podem fornecer implementações específicas para algumas partes do algoritmo sem alterar sua estrutura global.
+&nbsp;&nbsp; O padrão Template Method define um "esqueleto" do algoritmo em uma classe abstrata, com métodos concretos (que não mudam) e métodos abstratos ou hooks (que podem ser sobrescritos pelas subclasses). Assim, subclasses podem fornecer implementações específicas para algumas partes do algoritmo sem alterar sua estrutura global.
 
 ### Estrutura
-A estrutura do Template Method envolve os seguintes componentes:
+&nbsp;&nbsp; A estrutura do Template Method envolve os seguintes componentes:
 
 * **Classe Abstrata:** Define o método template que implementa o esqueleto do algoritmo. Este método chama métodos abstratos que devem ser implementados pelas subclasses.
 * **Métodos Abstratos:** Definidos na classe abstrata, são implementados pelas subclasses para fornecer o comportamento específico.
@@ -28,7 +31,6 @@ A estrutura do Template Method envolve os seguintes componentes:
 
 ### Exemplos de Código
 ![codeimage-snippet_23](https://github.com/user-attachments/assets/5c3b01ad-3841-4571-a0e0-530019f3b4c7)
-***
 ![codeimage-snippet_23 (1)](https://github.com/user-attachments/assets/cd18668a-4af1-439c-aa71-c5e41d85a1c2)
 
 ### Vantagens do Padrão
@@ -43,10 +45,14 @@ A estrutura do Template Method envolve os seguintes componentes:
 
 ### Quando usar o Template Method
 
-Quando várias classes precisam executar uma sequência fixa de operações, mas com implementações específicas para algumas etapas.  
-Quando precisar adicionar novos comportamentos as subclasses sem alterar a classe base.
+* Várias classes precisam executar uma sequência fixa de operações, mas com implementações específicas para algumas etapas.  
+* Precisar adicionar novos comportamentos as subclasses sem alterar a classe base.
+* Precisa garantir que a estrutura geral de um algoritmo permaneça consistente, mesmo que partes específicas do algoritmo precisem ser alteradas ou estendidas.
+* Um algoritmo é complexo e pode ser dividido em várias etapas, onde algumas dessas etapas podem variar entre diferentes implementações. 
+* Necessita controlar a ordem de execução de diferentes etapas de um algoritmo. 
 
 ***
+
 ### Referências:
 * [C# Design Pattern: Template Method](https://dev.to/develop4us/c-design-pattern-template-method-portugues-372e)
 * [Template Method](https://refactoring.guru/pt-br/design-patterns/template-method)
