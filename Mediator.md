@@ -88,6 +88,22 @@ mediator.set_curtains(curtains)
 lights.adjust("on")
 curtains.adjust("open")
 ```
+### Diagrama de classes
+```mermaid
+classDiagram
+    Mediator <|-- Lights
+    Mediator <|-- Curtains
+    Mediator : +set_lights(lights)
+    Mediator : +set_curtains(curtains)
+    Mediator : +adjust_lights(state)
+    Mediator : +adjust_curtains(state)
+    Lights : +adjust(state)
+    Lights : +turn_on()
+    Lights : +turn_off()
+    Curtains : +adjust(state)
+    Curtains : +open()
+    Curtains : +close()
+```
 
 ## Conclusão
 
