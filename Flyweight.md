@@ -132,3 +132,8 @@ classDiagram
     TreeType "1" -- "0..*" Tree : contains
     TreeFactory "1" -- "0..*" TreeType : creates
     TreeFactory "1" -- "0..*" Tree : creates
+```
+
+
+# Conclusão
+O padrão Flyweight é uma solução eficiente para otimizar o uso de memória em sistemas que precisam lidar com grandes quantidades de objetos semelhantes. No exemplo apresentado, a reutilização de objetos de café compartilhados demonstra como o Flyweight pode reduzir significativamente a sobrecarga de memória, melhorando o desempenho de aplicações como um café que gerencia múltiplos pedidos. Ao separar o estado compartilhado do estado extrínseco, conseguimos criar uma aplicação mais escalável e eficiente, alinhada às boas práticas de design de software.
