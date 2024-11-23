@@ -2,9 +2,9 @@
 
 O padrão Flyweight é amplamente utilizado para minimizar o consumo de memória em sistemas que lidam com um grande número de objetos semelhantes. A ideia principal é compartilhar objetos idênticos ou muito semelhantes em vez de criar novas instâncias para cada uso. Essa abordagem é particularmente útil em situações onde objetos contêm informações repetidas que podem ser segregadas, reduzindo a redundância e otimizando o desempenho do sistema.  
 
-De acordo com a definição apresentada na [Wikipédia](https://pt.wikipedia.org/wiki/Flyweight), o Flyweight segrega as informações repetidas em um objeto adicional que deve ser imutável e comparável. Por exemplo, em um processador de texto, os caracteres podem ser representados como objetos que compartilham propriedades como fonte e tamanho, reduzindo o consumo de memória.  
+De acordo com a definição apresentada na [Wikipédia](https://pt.wikipedia.org/wiki/Flyweight), o Flyweight segrega as informações repetidas em um objeto adicional que deve ser [imutável](https://segredo.dev/o-que-e-imutabilidade/#:~:text=Imutabilidade%20em%20seu%20conceito%20mais,valores%20ser%C3%A3o%20sempre%20os%20mesmos.) e comparável. Por exemplo, em um processador de texto, os caracteres podem ser representados como objetos que compartilham propriedades como fonte e tamanho, reduzindo o consumo de memória.  
 
-Além disso, como destacado na [DevMedia](https://www.devmedia.com.br/design-patterns-net-aplicando-os-padroes-flyweight-e-decorator/31387), o Flyweight é um padrão estrutural que se preocupa com a composição de classes e objetos para formar estruturas maiores e flexíveis. Ele utiliza técnicas como delegação e composição de objetos para permitir que os módulos sejam reutilizados de forma eficiente.  
+Além disso, como destacado na [DevMedia](https://www.devmedia.com.br/design-patterns-net-aplicando-os-padroes-flyweight-e-decorator/31387), o Flyweight é um padrão estrutural que se preocupa com a composição de classes e objetos para formar estruturas maiores e flexíveis. Ele utiliza técnicas como [delegação](https://pt.wikipedia.org/wiki/Delegation#:~:text=Na%20engenharia%20de%20software%2C%20o,linguagens%20que%20n%C3%A3o%20a%20suportam.) e [composição](https://www.devmedia.com.br/heranca-versus-composicao-qual-utilizar/26145) de objetos para permitir que os módulos sejam reutilizados de forma eficiente.  
 
 O Flyweight também é uma solução eficaz para casos como jogos ou interfaces gráficas. Por exemplo, segundo o [Dev.to](https://dev.to/higordiego/padrao-flyweight-2n69), em jogos, personagens semelhantes na tela podem compartilhar objetos Flyweight para reduzir o uso de memória, assim como em interfaces gráficas onde controles similares, como botões, podem ser otimizados.  
 
@@ -96,3 +96,39 @@ def create_forest(num_trees):
 
 # Exemplo de execução
 create_forest(200)  # Cria uma floresta com 200 árvores
+```
+Para ver o que o código acima faz, por favor use esse [link](https://colab.research.google.com/drive/1i4CxdQAAJQ2pLT3fpArnyM31sC1l_57d?usp=sharing)
+
+
+O diagrama de classes do exemplo anterior pode ser visto abaixo
+```mermaid
+classDiagram
+    class TreeType {
+        +String name
+        +String color
+        +String texture
+        +__init__(name, color, texture)
+        +__str__()
+    }
+
+    class Tree {
+        +float x
+        +float y
+        +TreeType tree_type
+        +__init__(x, y, tree_type)
+        +draw(ax)
+    }
+
+    class TreeFactory {
+        +tree_types: Map
+        +__init__()
+        +get_tree_type(name, color, texture)
+    }
+
+    class MemoryTracker {
+        +measure_memory(func)
+    }
+
+    TreeType "1" -- "0..*" Tree : contains
+    TreeFactory "1" -- "0..*" TreeType : creates
+    TreeFactory "1" -- "0..*" Tree : creates
