@@ -92,3 +92,13 @@ curtains.adjust("open")
 ## Conclusão
 
 O padrão Mediator é uma solução eficaz para sistemas que exigem comunicação entre diversos componentes. Ao centralizar a interação entre os objetos em um único mediador, ele reduz o acoplamento entre eles, tornando o sistema mais modular e fácil de manter. Esse padrão é particularmente útil em cenários onde objetos precisam coordenar ações complexas sem depender uns dos outros diretamente, melhorando a organização e a flexibilidade do sistema como um todo.
+
+## Referências
+
+1. **Gamma, E., Helm, R., Johnson, R., & Vlissides, J.** (1994). *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley.
+   
+2. **Microsoft Docs**. (n.d.). *Mediator Design Pattern*. Disponível em: [https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ee828940(v=pandp.10)](https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ee828940(v=pandp.10)).
+
+3. **Head First Design Patterns** (2004). *Mediator Pattern*. O'Reilly Media.
+
+4. **Refactoring Guru**. (n.d.). *Mediator Pattern*. Disponível em: [https://refactoring.guru/design-patterns/mediator](https://refactoring.guru/design-patterns/mediator).
