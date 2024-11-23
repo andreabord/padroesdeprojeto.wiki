@@ -6,7 +6,9 @@ De acordo com a definição apresentada na [Wikipédia](https://pt.wikipedia.org
 
 Além disso, como destacado na [DevMedia](https://www.devmedia.com.br/design-patterns-net-aplicando-os-padroes-flyweight-e-decorator/31387), o Flyweight é um padrão estrutural que se preocupa com a composição de classes e objetos para formar estruturas maiores e flexíveis. Ele utiliza técnicas como [delegação](https://pt.wikipedia.org/wiki/Delegation#:~:text=Na%20engenharia%20de%20software%2C%20o,linguagens%20que%20n%C3%A3o%20a%20suportam.) e [composição](https://www.devmedia.com.br/heranca-versus-composicao-qual-utilizar/26145) de objetos para permitir que os módulos sejam reutilizados de forma eficiente.  
 
-O Flyweight também é uma solução eficaz para casos como jogos ou interfaces gráficas. Por exemplo, segundo o [Dev.to](https://dev.to/higordiego/padrao-flyweight-2n69), em jogos, personagens semelhantes na tela podem compartilhar objetos Flyweight para reduzir o uso de memória, assim como em interfaces gráficas onde controles similares, como botões, podem ser otimizados.  
+O Flyweight também é uma solução eficaz para casos como jogos ou interfaces gráficas. Por exemplo, segundo o [Dev.to](https://dev.to/higordiego/padrao-flyweight-2n69), em jogos, personagens semelhantes na tela podem compartilhar objetos Flyweight para reduzir o uso de memória, assim como em interfaces gráficas onde controles similares, como botões, podem ser otimizados.
+
+
 
 O exemplo a seguir demonstra a implementação do padrão Flyweight, utilizando Python, com um sistema que gerencia árvores em um mapa de jogo:  
 
