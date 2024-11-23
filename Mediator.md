@@ -97,8 +97,6 @@ O padrão Mediator é uma solução eficaz para sistemas que exigem comunicaçã
 
 1. **Gamma, E., Helm, R., Johnson, R., & Vlissides, J.** (1994). *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley.
    
-2. **Microsoft Docs**. (n.d.). *Mediator Design Pattern*. Disponível em: [https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ee828940(v=pandp.10)](https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ee828940(v=pandp.10)).
+2. **Medium**. *Design Pattern — Mediator*. Disponível em: [https://medium.com/qualyteam-engineering/design-pattern-mediator-6b4722b5a1ce](https://medium.com/qualyteam-engineering/design-pattern-mediator-6b4722b5a1ce).
 
-3. **Head First Design Patterns** (2004). *Mediator Pattern*. O'Reilly Media.
-
-4. **Refactoring Guru**. (n.d.). *Mediator Pattern*. Disponível em: [https://refactoring.guru/design-patterns/mediator](https://refactoring.guru/design-patterns/mediator).
+3. **Refactoring Guru**. *Mediator Pattern*. Disponível em: [https://refactoring.guru/design-patterns/mediator](https://refactoring.guru/design-patterns/mediator).
