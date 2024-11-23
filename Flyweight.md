@@ -8,6 +8,11 @@ Além disso, como destacado na [DevMedia](https://www.devmedia.com.br/design-pat
 
 O Flyweight também é uma solução eficaz para casos como jogos ou interfaces gráficas. Por exemplo, segundo o [Dev.to](https://dev.to/higordiego/padrao-flyweight-2n69), em jogos, personagens semelhantes na tela podem compartilhar objetos Flyweight para reduzir o uso de memória, assim como em interfaces gráficas onde controles similares, como botões, podem ser otimizados.
 
+Visualmente ele leva disso: ![Código não-otimizado](https://gameprogrammingpatterns.com/images/flyweight-trees.png)
+
+Para isso:
+
+![Código otimizado](https://gameprogrammingpatterns.com/images/flyweight-tree-model.png)
 
 
 O exemplo a seguir demonstra a implementação do padrão Flyweight, utilizando Python, com um sistema que gerencia árvores em um mapa de jogo:  
