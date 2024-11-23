@@ -1,3 +1,94 @@
-## Maurício - Mediator
+# Padrão Mediator
 
-`private int calor;`
+O **padrão Mediator** é um padrão de design comportamental que centraliza a comunicação entre os componentes de um sistema. Em vez de os objetos interagirem diretamente entre si, eles se comunicam através de um **mediador**, que facilita e coordena as trocas de informações.
+
+## Estrutura de um Sistema Baseado no Padrão Mediator
+
+1. **Mediator**: Componente central que orquestra a comunicação entre os colegas (objetos). Ele define os métodos para mediar a troca de informações entre os participantes, de forma que eles não precisem se conhecer diretamente.
+   
+2. **Colegas (Colleagues)**: São os objetos que se comunicam entre si através do mediador. Eles não sabem quem são os outros colegas, apenas interagem com o mediador.
+
+## Exemplo de Aplicação do Padrão Mediator
+
+Vamos imaginar um sistema simples de **controle de luzes e cortinas**, onde a comunicação entre os dispositivos deve ser gerenciada por um mediador.
+
+### 1. Definição do Mediador:
+
+O mediador é o centro de comunicação. Ele coordena como as luzes e as cortinas devem reagir quando o usuário interage com um dos dispositivos.
+
+```python
+class Mediator:
+    def __init__(self):
+        self.lights = None
+        self.curtains = None
+
+    def set_lights(self, lights):
+        self.lights = lights
+
+    def set_curtains(self, curtains):
+        self.curtains = curtains
+
+    def adjust_lights(self, state):
+        if state == "on":
+            self.lights.turn_on()
+        else:
+            self.lights.turn_off()
+
+    def adjust_curtains(self, state):
+        if state == "open":
+            self.curtains.open()
+        else:
+            self.curtains.close()
+```
+
+### Definição dos colegas luz e cortina
+```python
+class Lights:
+    def __init__(self, mediator):
+        self.mediator = mediator
+
+    def turn_on(self):
+        print("Lights are now ON")
+
+    def turn_off(self):
+        print("Lights are now OFF")
+
+    def adjust(self, state):
+        self.mediator.adjust_lights(state)
+
+
+class Curtains:
+    def __init__(self, mediator):
+        self.mediator = mediator
+
+    def open(self):
+        print("Curtains are now OPEN")
+
+    def close(self):
+        print("Curtains are now CLOSED")
+
+    def adjust(self, state):
+        self.mediator.adjust_curtains(state)
+```
+
+### Exemplo de interação entre objetos e mediador
+```python
+# Criação do mediador
+mediator = Mediator()
+
+# Criação das luzes e cortinas, passando o mediador
+lights = Lights(mediator)
+curtains = Curtains(mediator)
+
+# Registrando as luzes e cortinas no mediador
+mediator.set_lights(lights)
+mediator.set_curtains(curtains)
+
+# Interação entre objetos usando o mediador
+lights.adjust("on")
+curtains.adjust("open")
+```
+
+## Conclusão
+
+O padrão Mediator é uma solução eficaz para sistemas que exigem comunicação entre diversos componentes. Ao centralizar a interação entre os objetos em um único mediador, ele reduz o acoplamento entre eles, tornando o sistema mais modular e fácil de manter. Esse padrão é particularmente útil em cenários onde objetos precisam coordenar ações complexas sem depender uns dos outros diretamente, melhorando a organização e a flexibilidade do sistema como um todo.
