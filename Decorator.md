@@ -14,4 +14,5 @@ Imagine que você precisa adicionar funcionalidades diferentes a objetos, como:
 Em vez de criar subclasses para cada combinação possível, o padrão Decorator permite compor objetos dinamicamente, tornando o sistema mais flexível e modular.
 
 ### Diagrama de Classes
+
 ![Decorator drawio (1)](https://github.com/user-attachments/assets/3b31ab3a-60a9-41ab-9205-3eb55f8e1702)
