@@ -41,7 +41,7 @@ Em vez de criar subclasses para cada combinação possível, o padrão Decorator
 
 # Rerências
 
-1. **Decorator: Learn when to use this design pattern and see a practical example**. Disponível em: (https://www.softplan.com.br/en/tech-writers/padrao-de-projeto-decorator/)
+1. **Decorator: Learn when to use this design pattern and see a practical example**. Disponível em:(https://www.softplan.com.br/en/tech-writers/padrao-de-projeto-decorator/)
 
 2. **Decorator Design Pattern**. Disponível em: https://www.geeksforgeeks.org/decorator-pattern/
 
