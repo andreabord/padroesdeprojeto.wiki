@@ -38,6 +38,9 @@ Em vez de criar subclasses para cada combinação possível, o padrão Decorator
 
 ![Decorator drawio (2)](https://github.com/user-attachments/assets/70a33d1e-85b0-495b-b936-97dcb28d1748)
 
+## Conclusão
+
+O padrão de projeto Decorator permite adicionar comportamentos a objetos de forma dinâmica, sem alterar sua estrutura original. Ele promove flexibilidade e modularidade, sendo útil para cenários onde a extensão de funcionalidades é necessária. Embora poderoso, seu uso deve ser moderado para evitar complexidade excessiva no código.
 
 ## Rerências
 
