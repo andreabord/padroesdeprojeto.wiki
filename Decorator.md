@@ -39,6 +39,10 @@ Em vez de criar subclasses para cada combinação possível, o padrão Decorator
 ![Decorator drawio (2)](https://github.com/user-attachments/assets/70a33d1e-85b0-495b-b936-97dcb28d1748)
 
 
+# Rerências
 
+1. **Decorator: Learn when to use this design pattern and see a practical example**. Disponível em: (https://www.softplan.com.br/en/tech-writers/padrao-de-projeto-decorator/)
+
+2. **Decorator Design Pattern**. Disponível em: https://www.geeksforgeeks.org/decorator-pattern/
 
 
