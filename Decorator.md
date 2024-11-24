@@ -21,4 +21,20 @@ Em vez de criar subclasses para cada combinação possível, o padrão Decorator
 * **Definição**: Uma interface ou classe abstrata que define uma operação comum a todos os objetos que podem ser decorados.
 * **Função**: Serve como base para o componente concreto e os decorators. Essa interface garante que o decorator possa ser tratado da mesma forma que o objeto original.
 
- 
+#### Componente Concreto
+* **Definição**: É a implementação real do Componente. É o objeto básico que pode ser decorado para adicionar funcionalidades.
+* **Função**: Realiza a ação padrão, mas pode ser "envolvido" por decorators para extender seu comportamento.
+
+#### Decorator
+* **Definição**: Uma classe abstrata que também herda de Componente, mas possui uma referência a outro objeto Componente.  
+* **Função**: Atua como uma camada intermediária, redirecionando as chamadas para o componente referenciado e permitindo a extensão do comportamento.
+
+#### DecoratorConcretoA e DecoratorConcretoB
+* **Definição**: Implementações concretas do Decorator, que adicionam novos comportamentos ao componente decorado.  
+* **Função**
+##### DecoratorConcretoA: adiciona um novo estado (EstadoAdicionado) e/ou comportamento específico ao componente.
+##### DecoratorConcretoB: adiciona comportamentos específicos (ComportamentoAdicionado()) e chama potencialmente a ação padrão.
+
+
+
+
