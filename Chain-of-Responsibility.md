@@ -27,9 +27,9 @@ A fim de exemplificar a utilização do padrão chain of responsibility, o segui
 
 ## PROBLEMA
 
-Se a sequência de verificações da solicitação HTTP for implementada em uma única classe, o princípio de Responsabilidade Única (Single Responsibility Principle) será violado, já que essa classe passará a acumular várias responsabilidades.
+Se a sequência de verificações da solicitação HTTP for implementada em uma única classe, o princípio de Responsabilidade Única (*Single Responsibility Principle*) será violado, já que essa classe passará a acumular várias responsabilidades.
 
-Essa abordagem também prejudica o Princípio Aberto/Fechado (Open/Closed Principle), tornando o código difícil de estender e modificar, já que qualquer alteração em um tipo de verificação exigirá modificações na mesma classe.
+Essa abordagem também prejudica o Princípio Aberto/Fechado (*Open/Closed Principle*), tornando o código difícil de estender e modificar, já que qualquer alteração em um tipo de verificação exigirá modificações na mesma classe.
 
 Além disso, ao implementar todas as verificações em uma única classe, podemos enfrentar problemas de desempenho, uma vez que diferentes tipos de verificação podem ter tempos de execução muito distintos. Por exemplo, a verificação de senha criptografada pode ser rápida, enquanto a validação no banco de dados pode levar mais tempo dependendo da consulta e da carga do sistema. Se todas as verificações forem feitas de forma sequencial em uma única classe, o tempo total de execução da requisição dependerá de cada uma dessas etapas, o que pode prejudicar a performance do sistema.
 
