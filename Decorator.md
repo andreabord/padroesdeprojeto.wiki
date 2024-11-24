@@ -36,5 +36,9 @@ Em vez de criar subclasses para cada combinação possível, o padrão Decorator
     * **DecoratorConcretoB**: adiciona comportamentos específicos (ComportamentoAdicionado()) e chama potencialmente a ação padrão.
 
 
+![Decorator drawio (2)](https://github.com/user-attachments/assets/70a33d1e-85b0-495b-b936-97dcb28d1748)
+
+
+
 
 
