@@ -31,9 +31,9 @@ Em vez de criar subclasses para cada combinação possível, o padrão Decorator
 
 #### DecoratorConcretoA e DecoratorConcretoB
 * **Definição**: Implementações concretas do Decorator, que adicionam novos comportamentos ao componente decorado.  
-* **Função**
-##### DecoratorConcretoA: adiciona um novo estado (EstadoAdicionado) e/ou comportamento específico ao componente.
-##### DecoratorConcretoB: adiciona comportamentos específicos (ComportamentoAdicionado()) e chama potencialmente a ação padrão.
+* **Função**:
+    * **DecoratorConcretoA**: adiciona um novo estado (EstadoAdicionado) e/ou comportamento específico ao componente.
+    * **DecoratorConcretoB**: adiciona comportamentos específicos (ComportamentoAdicionado()) e chama potencialmente a ação padrão.
 
 
 
