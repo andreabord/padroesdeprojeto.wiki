@@ -41,6 +41,7 @@ Imagine que você deseja fazer um chat para se conectar aos seus amigos enquanto
 No primeiro instante, deparado com essa situação você decide usar orientação a objetos para tornar seu código modular e facilmente expansível. Infelizmente, você se deparou com um problema. Infelizmente, após ter implementado a base, você se deparou com uma complicação, expandir o comportamento de uma classe de preferência sem alterar sua interface e o comportamento base que já existe para não precisar reescrever uma grande fração do código.
 Para resolver esse problema, você se voltou ao padrão de Decorators. Dessa forma, você apenas agregou suas novas funcionalidades como brilhinhos na tela do usuário sem alterar a funcionalidade de envio e comunicação existente.
 Aqui está um exemplo de implementação:
+
 ```python
 class SendMessage:
 
@@ -142,6 +143,8 @@ while True:
 ```
 
 No código acima, o código de enviar corações aos seus amigos foi adicionado sem alterar a funcionalidade de enviar convites de amizade de nenhuma forma, já que ela apenas altera o comportamento do objeto já existente. Além disso, Essa estrutura permite adicionar tipos diversos de convites e mensagens facilmente atráves da herança a classe SendMessage e juntar multiplas funncionalidades extra,  sem necessitar modificar a função send().
+
+### Diagrama de Classes do Exemplo Simples
 
 ![Decorator drawio (2)](https://github.com/user-attachments/assets/70a33d1e-85b0-495b-b936-97dcb28d1748)
 
