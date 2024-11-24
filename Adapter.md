@@ -10,3 +10,14 @@ As principais utilizações ocorrem quando é necessário utilizar códigos de t
 
 ### Solução proposta pelo padrão
 O Padrão Adapter atua como uma ponte entre duas interfaces incompatíveis. Ele traduz as chamadas geradas pelo cliente para a interfase utilizada pela clase destino. Toda a lógica por trás das conversões necessárias fica encapsulada dentro da classe adaptadora, sem que seja necessário alterar o código das classes originais.
+
+### Exemplo de código
+
+### Diagrama de Classes
+
+### Conclusão
+
+### Referências
+- Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley.
+- **Refactoring Guru**. *Adapter*. Disponível em: [https://refactoring.guru/pt-br/design-patterns/adapter](https://refactoring.guru/pt-br/design-patterns/adapter)
+- **Jones Roberto Nuzzi**. *Design Patterns — Parte 8 — Adapter*. Disponível em: [https://medium.com/@jonesroberto/desing-patterns-parte-8-adapter-21ed67ceb9ed](https://medium.com/@jonesroberto/desing-patterns-parte-8-adapter-21ed67ceb9ed)
