@@ -16,3 +16,4 @@ Em vez de criar subclasses para cada combinação possível, o padrão Decorator
 ### Diagrama de Classes
 
 ![Decorator drawio (1)](https://github.com/user-attachments/assets/3b31ab3a-60a9-41ab-9205-3eb55f8e1702)
+#### * Componente
