@@ -44,6 +44,89 @@ Portanto, será implementada uma estrutura de classes distintas para cada tipo d
 
 ## CÓDIGO-FONTE
 
+```c++
+#ifndef HANDLER_H
+#define HANDLER_H
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Handler {
+protected:
+    Handler* nextHandler = nullptr;
+
+public:
+    virtual ~Handler() = default;
+
+    void setNext(Handler* handler) {
+        nextHandler = handler;
+    }
+
+    virtual void handle(const string& request) {
+        if (nextHandler) {
+            nextHandler->handle(request);
+        }
+    }
+};
+#endif
+```
+```c++
+#include "Handler.h"
+
+class VerificaBancoHandler : public Handler {
+public:
+    void handle(const string& request) override {
+        if (request.empty()) {
+            cout << "Input invalido\n";
+        } else {
+            cout << "Dados encontrados no banco de dados.\n";
+            Handler::handle(request);
+        }
+    }
+};
+
+class CriptografiaCheckHandler  : public Handler {
+public:
+    void handle(const string& request) override {
+        cout << "Criptografando senha...\n";
+        string encrypted = "[encrypted]" + request;
+        cout << "Senha criptografada: " << encrypted << "\n";
+        Handler::handle(encrypted);
+    }
+};
+
+class CAPTCHAHandler : public Handler {
+public:
+    void handle(const string& request) override {
+        cout << "Verificando CAPTCHA...\n";
+        if (request == "[encrypted]valid_user") {
+            cout << "Login bem-sucedido.\n";
+        } else {
+            cout << "Usuario ou senha invalidos.\n";
+        }
+    }
+};
+```
+```c++
+#include "ConcreteHandlers.h"
+
+int main() {
+    VerificaBancoHandler validateBDHandler;
+    CriptografiaCheckHandler  criptografiaCheckHandler;
+    CAPTCHAHandler CAPTCHAHandler;
+
+    validateBDHandler.setNext(&criptografiaCheckHandler);
+    criptografiaCheckHandler.setNext(&CAPTCHAHandler);
+
+    string userInput = "valid_user";
+    cout << "Iniciando a cadeia de responsabilidade...\n";
+    validateBDHandler.handle(userInput);
+
+    return 0;
+}
+```
 ## REFERÊNCIAS
 
 - **GAMMA, Erich; HELM, Richard; JOHNSON, Ralph; VLISSIDES, John.** *Design patterns: elements of reusable object-oriented software*. Boston: Addison-Wesley, 1995.
