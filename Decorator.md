@@ -16,4 +16,9 @@ Em vez de criar subclasses para cada combinação possível, o padrão Decorator
 ### Diagrama de Classes
 
 ![Decorator drawio (1)](https://github.com/user-attachments/assets/3b31ab3a-60a9-41ab-9205-3eb55f8e1702)
-#### * Componente
+
+#### Componente
+* **Definição**: Uma interface ou classe abstrata que define uma operação comum a todos os objetos que podem ser decorados.
+* **Função**: Serve como base para o componente concreto e os decorators. Essa interface garante que o decorator possa ser tratado da mesma forma que o objeto original.
+
+ 
