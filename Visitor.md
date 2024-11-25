@@ -62,16 +62,16 @@ Car.java
 
 Motherbike.java
      
-     //the class implements the Vehicle interface   
+     //a classe implementa a interface Vehicle   
      public class Motorbike implements Vehicle{  
          private int engineCapacity;  
          private String brand;  
-         //creating constructor of the class  
+         //criando construtor da classe  
          public Motorbike(int engineCapacity, String brand) {  
             this.engineCapacity = engineCapacity;  
             this.brand = brand;  
          }  
-         //generating getters and setters  
+         //gerando getters e setters 
          public int getEngineCapacity() {  
            return engineCapacity;  
          }  
@@ -84,7 +84,7 @@ Motherbike.java
         public void setBrand(String brand) {  
            this.brand = brand;  
         }  
-       //overrides the accept() method of the Vehicle interface  
+       //substitui o método accept() da interface Vehicle 
        @Override  
        public int accept(VehicleInspector vehicleInspector) {  
            return vehicleInspector.visit(this);  
@@ -94,16 +94,16 @@ Motherbike.java
 
 Van.java
 
-      //the class implements the Vehicle interface  
+      //a classe implementa a interface Vehicle  
       public class Van implements Vehicle{  
           private int storageCapacity;  
           private int numberOfDoors;  
-      //creating a constructor of the class  
+      //criando um construtor da classe
           public Van(int storageCapacity, int numberOfDoors) {  
              this.storageCapacity = storageCapacity;  
              this.numberOfDoors = numberOfDoors;  
           }  
-     //generating getters and setters  
+     //gerando getters e setters  
           public int getStorageCapacity() {  
               return storageCapacity;  
           }  
@@ -116,7 +116,7 @@ Van.java
           public void setNumberOfDoors(int numberOfDoors) {  
              this.numberOfDoors = numberOfDoors;  
           }  
-       //overrides the accept() method of the Vehicle interface  
+       //substitui o método accept() da interface Vehicle  
        @Override  
           public int accept(VehicleInspector vehicleInspector) {  
              return vehicleInspector.visit(this);  
@@ -125,9 +125,9 @@ Van.java
 
 VehicleInspection.java
 
-      //the class implements the VehicleInspector interface  
+      //a classe implementa a interface VehicleInspector  
       public class VehicleInspection implements VehicleInspector{  
-     //the method returns the total service charge for car visited by the vehicle inspector  
+     //o método retorna o valor total do serviço do carro visitado pelo inspetor de veículos  
        @Override  
            public int visit(Car car) {  
               int serviceCharge = 0;  
@@ -139,8 +139,8 @@ VehicleInspection.java
             System.out.println("Service Charge for Car: " + serviceCharge);  
             return serviceCharge;  
            }  
-       //overrides the visit() method of the VehicleInspector interface when the inspector visit the vehicle  
-       //the method returns the total service charge for van visited by the vehicle inspector  
+       //substitui o método visit() da interface VehicleInspector quando o inspetor visita o veículo  
+       //o método retorna o valor total do serviço da van visitada pelo inspetor de veículos  
        @Override  
             public int visit(Van van) {  
                int serviceCharge = 0;  
@@ -152,7 +152,7 @@ VehicleInspection.java
               System.out.println("Service Charge for Van: " + serviceCharge);  
               return serviceCharge;  
             }  
-         //the method returns the total service charge for motorbike visited by the vehicle inspector  
+         //o método retorna o valor total do serviço da moto visitada pelo fiscal do veículo 
          @Override  
             public int visit(Motorbike motorbike) {  
                int serviceCharge = 0;  
@@ -161,14 +161,15 @@ VehicleInspection.java
                }else{  
                    serviceCharge += 50;  
                }  
-             System.out.println("Service Charge for Motorbike: " + serviceCharge);           return serviceCharge;  
+             System.out.println("Service Charge for Motorbike: " + serviceCharge);           
+             return serviceCharge;  
             }  
          }  
 
 VehicleService.java
 
       public class VehicleService {  
-      //returns the total service charge of all the vehicles that are gone under full service  
+      //retorna o valor total do serviço de todos os veículos que passaram por manutenção completa 
            private static int calculateTotal(Vehicle[] vehicles) {  
               VehicleInspector inspector = new VehicleInspection();  
               int total = 0;  
@@ -177,7 +178,7 @@ VehicleService.java
              }  
              return total;  
            }  
-      //driver code  
+      //código do motorista  
            public static void main(String[] args) {  
                Vehicle[] vehicles = new Vehicle[]{  
                      new Car("Black", 2010),  
