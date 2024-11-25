@@ -39,6 +39,8 @@ Em sistemas complexos, onde vários objetos precisam interagir entre si, a **com
 
 3. **Difusão de responsabilidades:** Cada objeto tem a responsabilidade de coordenar sua própria interação com outros objetos, o que pode tornar o código mais propenso a erros e difíceis de evoluir.
 
+![Imagem](https://drive.google.com/uc?id=17gaOhZLodveMrtGLT0NbTpzoVp4Z9Q4m)
+
 
 ## Como o Mediator resolve esse problema:
 
@@ -49,6 +51,8 @@ O **padrão Mediator** propõe **centralizar a comunicação** em um objeto inte
 * O mediador coordena as interações entre os objetos, definindo como eles devem reagir às ações uns dos outros.
 
 Com isso, o padrão **reduz a complexidade** das interações e melhora a **manutenibilidade e escalabilidade** do sistema, pois, ao modificar ou adicionar um novo objeto, você não precisa alterar as classes que interagem com ele diretamente — basta atualizar o mediador para que ele saiba como coordenar a comunicação entre os novos componentes.
+
+![Imagem](https://drive.google.com/uc?id=1ZCazwt8erbdmlSXI95ZjSPET3TwRvTUj)
 
 
 ## Exemplo de Aplicação do Padrão Mediator
