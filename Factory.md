@@ -109,3 +109,6 @@ class Program
     }
 }
 ```
+### Referências
+Refactoring Guru. Factory Method. Disponível em: <https://refactoring.guru/pt-br/design-patterns/factory-method>. Acesso em: 23 nov. 2024.
+Climaco. Design Pattern: Factory Method. Disponível em: <https://climaco.medium.com/design-pattern-factory-method-61754266299>. Acesso em: 23 nov. 2024.
