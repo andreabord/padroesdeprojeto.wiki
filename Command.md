@@ -23,8 +23,6 @@ A estrutura básica do padrão é composta por quatro elementos principais:
 3. Receptor (Receiver): O componente que realiza a ação associada ao comando.
 4. Invocador (Invoker): O componente que dispara o comando, sem conhecer os detalhes de sua execução.
 
-## Diagrama de Classes
-
 ## Código-Fonte
 ```python
 
@@ -140,10 +138,10 @@ if __name__ == "__main__":
 ```
 No código acima, é exemplificado o uso do padrão de projeto Command através de um controle remoto, em que possui opções para ligar e desligar, tanto o ventilador como a luz.
 
--Receptores: Luz e Ventilador são os objetos que executam as ações reais.
--Comandos concretos: Cada comando (LuzLigar, LuzDesligar, etc.) encapsula uma ação específica para um receptor.
--Invocador: O ControleRemoto utiliza os comandos sem precisar conhecer os detalhes das ações.
--Flexibilidade: Novos comandos podem ser adicionados facilmente sem modificar os receptores ou o controle remoto.
+- Receptores: Luz e Ventilador são os objetos que executam as ações reais.
+- Comandos concretos: Cada comando (LuzLigar, LuzDesligar, etc.) encapsula uma ação específica para um receptor.
+- Invocador: O ControleRemoto utiliza os comandos sem precisar conhecer os detalhes das ações.
+- Flexibilidade: Novos comandos podem ser adicionados facilmente sem modificar os receptores ou o controle remoto.
 
 ## Diagrama de Classes
 
