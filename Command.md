@@ -17,7 +17,7 @@ Em boa parte dos sistemas, há um acoplamento forte (dependência grande) entre 
 Logo, para solucionar esse problema, o padrão Command introduz uma interface padrão para encapsular diferentes ações como objetos. Cada comando implementa essa interface e sabe como executar uma operação específica. O emissor (invocador) conhece apenas a interface do comando, enquanto o receptor (executor) fica encapsulado dentro do comando. Essa abordagem desacopla o emissor do receptor, permitindo que novos comandos sejam adicionados sem modificar o código do invocador.
 
 ## Estrutura Básica
-A estrutura básica do padrão é composta por quatro elementos principais:
+A estrutura básica é composta por quatro elementos principais:
 1. Comando (Command): Interface ou classe abstrata que define o método de execução.
 2. Comandos Concretos (ConcreteCommand): Implementações específicas do comando que encapsulam uma ação e sabem como executá-la no receptor.
 3. Receptor (Receiver): O componente que realiza a ação associada ao comando.
