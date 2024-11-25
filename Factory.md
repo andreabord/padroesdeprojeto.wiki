@@ -1,8 +1,7 @@
 # Padrão de Projeto Factory
 ## Carol e Felipe
 ### Introdução
-Esse padrão de criação de projeto propõem que uma classe abstrata ou uma interface crie de fato o objeto e será a subclasse que irá determinar qual classe concreta será instanciada. Ou seja é a interface que irá criar os objetos em uma superclasse mas quem irá alterar o tipo do objeto são as subclasses.
-O proposto nesse padrão é esconder do solicitante a lógica de criação do objeto.
+O Factory Method é um padrão de projeto que delega a responsabilidade de criação de objetos a subclasses, permitindo que a superclasse defina uma interface genérica e as subclasses escolham qual tipo de objeto concreto instanciar. Esse padrão abstrai a lógica de criação do código cliente, tornando o sistema mais flexível e extensível.
 ### Definição
 O Factory Method é um padrão de projeto criacional que fornece uma interface para criar objetos em uma classe-mãe, permitindo que as subclasses decidam qual classe instanciar.  Ele resolve o problema de dependência direta de código cliente em classes concretas, promovendo maior flexibilidade e facilitando a extensão do sistema. Em vez de criar objetos diretamente com _**new**_, o Factory Method encapsula o processo de criação em um método, cuja implementação pode ser customizada por subclasses.
 ### Diagrama de Classes
