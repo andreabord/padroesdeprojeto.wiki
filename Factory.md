@@ -22,19 +22,85 @@ Sendo assim, apresenta-se o ideia de existir um método fábrica que realizará 
 Logo, o padrão Factory visa solucionar o problema de crescimento e diversificação do menu do restaurante, proporcionando uma maneira organizada e escalável de gerenciar a criação e adição de novos pratos ao menu.
 
 ### Exemplo de Solução em Código (C#)
-`
-public abstract class PratoMexicano
-{
-    public abstract void Preparar();
-}
+# Produto
+`// Superclasse ou Interface Comum`
+`public abstract class PratoMexicano`
+`{`
+    `public abstract void Preparar();`
+`}`
 
-// Implementações de Produtos Concretos
-public class Taco : PratoMexicano
-{
-    public override void Preparar()
-    {
-        Console.WriteLine("Preparando um delicioso Taco!");
-    }
-}
-`
+`// Implementações de Produtos Concretos`
+`public class Taco : PratoMexicano`
+`{`
+    `public override void Preparar()`
+    `{`
+        `Console.WriteLine("Preparando um delicioso Taco!");`
+    `}`
+`}`
 
+`public class Nachos : PratoMexicano`
+`{`
+    `public override void Preparar()`
+    `{`
+        `Console.WriteLine("Preparando Nachos crocantes!");`
+    `}`
+`}`
+# Criador
+`// Classe Creator (superclasse)`
+`public abstract class Restaurante`
+`{`
+    `// Método de fábrica`
+    `public abstract PratoMexicano CriarPrato();`
+
+    `// Operação comum`
+    `public void Servir()`
+    `{`
+        `var prato = CriarPrato();`
+        `prato.Preparar();`
+        `Console.WriteLine("Prato servido ao cliente!");`
+    `}`
+`}`
+
+`// Subclasses concretas (Creators específicos)`
+`public class TacoRestaurante : Restaurante`
+`{`
+    `public override PratoMexicano CriarPrato()`
+    `{`
+        `return new Taco();`
+    `}`
+`}`
+
+`public class NachosRestaurante : Restaurante`
+`{`
+    `public override PratoMexicano CriarPrato()`
+    `{`
+        `return new Nachos();`
+    `}`
+`}`
+# Exemplo em Uso
+`// Programa principal`
+`class Program`
+`{`
+    `static void Main(string[] args)`
+    `{`
+        `Console.WriteLine("Escolha o prato (1: Taco, 2: Nachos): ");`
+        `string escolha = Console.ReadLine();`
+
+        `Restaurante restaurante;`
+
+        `switch (escolha)`
+        `{`
+            `case "1":`
+                `restaurante = new TacoRestaurante();`
+                `break;`
+            `case "2":`
+                `restaurante = new NachosRestaurante();`
+                `break;`
+            `default:`
+                `Console.WriteLine("Escolha inválida.");`
+                `return;`
+        `}`
+
+        `restaurante.Servir();`
+    `}`
+`}`
