@@ -146,6 +146,7 @@ No código acima, é exemplificado o uso do padrão de projeto Command através 
 
 ## Diagrama de Classes
 
+![WhatsApp Image 2024-11-25 at 09 07 19](https://github.com/user-attachments/assets/4a6efd71-c71a-4077-9640-f30ab4e8f5b2)
 
 
 ## Conclusão
