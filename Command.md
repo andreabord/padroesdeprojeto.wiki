@@ -127,14 +127,14 @@ if __name__ == "__main__":
    
     print("=== Controlando a luz ===")
     remoto.definir_comando(luz_ligar)
-    remoto.apertar_botao()  # Liga a luz
-    remoto.desfazer_comando()  # Desfaz (desliga a luz)
+    remoto.apertar_botao()  
+    remoto.desfazer_comando()  
 
     
     print("\n=== Controlando o ventilador ===")
     remoto.definir_comando(ventilador_ligar)
-    remoto.apertar_botao()  # Liga o ventilador
-    remoto.desfazer_comando()  # Desfaz (desliga o ventilador)
+    remoto.apertar_botao()  
+    remoto.desfazer_comando()  
 ```
 No código acima, é exemplificado o uso do padrão de projeto Command através de um controle remoto, em que possui opções para ligar e desligar, tanto o ventilador como a luz.
 
