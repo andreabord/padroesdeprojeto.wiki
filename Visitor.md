@@ -216,7 +216,8 @@ Contém um método estático calculateTotalpara calcular a taxa total de serviç
 
 Esse diagrama foi elaborado no LucidChart
 
-![Visitor](C:\Users\Ducher\Desktop\Engenharia de Software\t2)
+![diagrama](https://github.com/user-attachments/assets/89c2b203-0d24-40bf-acb5-aae77f319382)
+
 
 ## Conclusão 
 Em suma, O padrão Visitor permite que você execute uma operação sobre um conjunto de objetos com diferentes classes ao ter o objeto visitante implementando diversas variantes da mesma operação, que correspondem a todas as classes alvo. 
