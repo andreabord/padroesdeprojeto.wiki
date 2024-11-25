@@ -22,7 +22,7 @@ Sendo assim, apresenta-se o ideia de existir um método fábrica que realizará 
 Logo, o padrão Factory visa solucionar o problema de crescimento e diversificação do menu do restaurante, proporcionando uma maneira organizada e escalável de gerenciar a criação e adição de novos pratos ao menu.
 
 ### Exemplo de Solução em Código (C#)
-# Produto
+**Produto**
 ```csharp
 // Interface Comum para os Pratos Mexicanos
 public interface IPratoMexicano
@@ -47,8 +47,66 @@ public class Nachos : IPratoMexicano
     }
 }
 ```
+**Criador**
+```csharp
+// Classe Creator (superclasse)
+public abstract class Restaurante
+{
+    // Método de fábrica
+    public abstract IPratoMexicano CriarPrato();
 
-# Criador
+    // Operação comum para servir o prato
+    public void Servir()
+    {
+        var prato = CriarPrato();
+        prato.Preparar();
+        Console.WriteLine("Prato servido ao cliente!");
+    }
+}
 
+// Subclasses concretas (Creators específicos) que implementam o método de fábrica
+public class TacoRestaurante : Restaurante
+{
+    public override IPratoMexicano CriarPrato()
+    {
+        return new Taco();
+    }
+}
+
+public class NachosRestaurante : Restaurante
+{
+    public override IPratoMexicano CriarPrato()
+    {
+        return new Nachos();
+    }
+}
+```
 # Exemplo em Uso
+```csharp
+// Programa principal
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("Escolha o prato (1: Taco, 2: Nachos): ");
+        string escolha = Console.ReadLine();
 
+        Restaurante restaurante;
+
+        switch (escolha)
+        {
+            case "1":
+                restaurante = new TacoRestaurante();
+                break;
+            case "2":
+                restaurante = new NachosRestaurante();
+                break;
+            default:
+                Console.WriteLine("Escolha inválida.");
+                return;
+        }
+
+        restaurante.Servir();
+    }
+}
+```
