@@ -1,4 +1,5 @@
 # Padrão de Projeto - Command
+## Lucas Schemes e Pedro Magnavita
 
 Command é um padrão de projeto comportamental. Os projetos comportamentais tem como foco reduzir acoplamento, ou seja, conseguir tornar os componentes do sistema mais independentes, facilitando sua manutenção. Também visa melhorar a interação entre objetos e classes, além de facilitar a reutilização de interações padronizadas para o sistema em si. O Command, em específico, foi projetado para encapsular ações como objetos, permitindo que essas ações sejam parametrizadas, armazenadas e executadas posteriormente de maneira flexível. Esse padrão é destinado para uso em sistemas onde diferentes solicitações precisam ser tratadas de forma desacoplada, como em menus interativos, interfaces gráficas ou sistemas de controle complexo.
 
