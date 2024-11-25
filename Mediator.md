@@ -1,12 +1,15 @@
 # Padrão Mediator
 
-O **padrão Mediator** é um padrão de design comportamental que centraliza a comunicação entre os componentes de um sistema. Em vez de os objetos interagirem diretamente entre si, eles se comunicam através de um **mediador**, que facilita e coordena as trocas de informações.
-
 ## Intenção
 
 Definir um objeto que encapsula como um conjunto de objetos interage. O Mediator promove o acoplamento fraco ao evitar que os objetos se refiram  uns aos outros explicitamente e permite variar suas interações independentemente.
 
-## Estrutura
+
+## Estrutura de um Sistema Baseado no Padrão Mediator
+
+1. **Mediator**: Componente central que orquestra a comunicação entre os colegas (objetos). Ele define os métodos para mediar a troca de informações entre os participantes, de forma que eles não precisem se conhecer diretamente.
+   
+2. **Colegas (Colleagues)**: São os objetos que se comunicam entre si através do mediador. Eles não sabem quem são os outros colegas, apenas interagem com o mediador.
 
 ![Imagem](https://drive.google.com/uc?id=1RQH5q3MXPsZEnllLHK9SorZLs7zpSBvU)
 
@@ -14,11 +17,30 @@ Uma estrutura de objeto típica pode se assemelhar à seguinte:
 
 ![Imagem](https://drive.google.com/uc?id=1Bt4JoeF9uI1U5zqsH0CRbMdJ2O7wn_Ka)
 
-## Estrutura de um Sistema Baseado no Padrão Mediator
 
-1. **Mediator**: Componente central que orquestra a comunicação entre os colegas (objetos). Ele define os métodos para mediar a troca de informações entre os participantes, de forma que eles não precisem se conhecer diretamente.
-   
-2. **Colegas (Colleagues)**: São os objetos que se comunicam entre si através do mediador. Eles não sabem quem são os outros colegas, apenas interagem com o mediador.
+## Problema que o Mediator resolve:
+
+O **padrão de projeto Mediator** foi criado para resolver um problema relacionado à **complexidade das interações diretas entre objetos** em sistemas com múltiplas entidades. Esse padrão ajuda a **centralizar a comunicação** entre diferentes componentes, evitando a necessidade de cada objeto interagir diretamente com os outros.
+
+Em sistemas complexos, onde vários objetos precisam interagir entre si, a **comunicação direta entre objetos** pode se tornar difícil de gerenciar, principalmente quando os objetos têm muitos relacionamentos. A dificuldade surge de:
+
+1. **Aumento da complexidade:** Quando há muitas interações diretas entre objetos, as classes tornam-se cada vez mais interdependentes. A cada novo relacionamento entre objetos, o código se torna mais complexo, difícil de entender e manter.
+
+2. **Alta coesão entre as classes:** Em sistemas onde as classes estão diretamente acopladas, mudanças em uma classe podem impactar muitas outras classes. Isso quebra o princípio de **baixo acoplamento**, que sugere que as classes devem ser independentes entre si.
+
+3. **Difusão de responsabilidades:** Cada objeto tem a responsabilidade de coordenar sua própria interação com outros objetos, o que pode tornar o código mais propenso a erros e difíceis de evoluir.
+
+
+## Como o Mediator resolve esse problema:
+
+O **padrão Mediator** propõe **centralizar a comunicação** em um objeto intermediário (o **mediador**), de modo que:
+
+* Os objetos não se comunicam diretamente entre si. Em vez disso, eles interagem apenas com o mediador.
+
+* O mediador coordena as interações entre os objetos, definindo como eles devem reagir às ações uns dos outros.
+
+Com isso, o padrão **reduz a complexidade** das interações e melhora a **manutenibilidade e escalabilidade** do sistema, pois, ao modificar ou adicionar um novo objeto, você não precisa alterar as classes que interagem com ele diretamente — basta atualizar o mediador para que ele saiba como coordenar a comunicação entre os novos componentes.
+
 
 ## Exemplo de Aplicação do Padrão Mediator
 
@@ -101,7 +123,8 @@ lights.adjust("on")
 curtains.adjust("open")
 ```
 
-Você pode testar esse código nesse [link](https://colab.research.google.com/drive/1-WNX3HTC5jxcd0ZFPo5r4EwDxQWJfXaa?usp=sharing)
+Você pode testar esse código nesse aqui: [link](https://colab.research.google.com/drive/1-WNX3HTC5jxcd0ZFPo5r4EwDxQWJfXaa?usp=sharing)
+
 
 ### Diagrama de classes
 ```mermaid
@@ -120,13 +143,15 @@ classDiagram
     Curtains : +close()
 ```
 
+
 ## Conclusão
 
 O padrão Mediator é uma solução eficaz para sistemas que exigem comunicação entre diversos componentes. Ao centralizar a interação entre os objetos em um único mediador, ele reduz o [acoplamento](https://pt.wikipedia.org/wiki/Acoplamento_(programa%C3%A7%C3%A3o_de_computadores)#:~:text=Em%20engenharia%20de%20software%2C%20acoplamento,for%C3%A7a%20das%20rela%C3%A7%C3%B5es%20entre%20m%C3%B3dulos.) entre eles, tornando o sistema mais modular e fácil de manter. Esse padrão é particularmente útil em cenários onde objetos precisam coordenar ações complexas sem depender uns dos outros diretamente, melhorando a organização e a flexibilidade do sistema como um todo.
 
+
 ## Referências
 
-1. **Gamma, Erich et al.** *Padrões de projeto: soluções reutilizáveis de software orientado a objetos.* São Paulo: Pearson, 2000.
+1. **Gamma, Erich et al.** *PADRÕES de projeto: soluções reutilizáveis de software orientado a objetos.* Porto Alegre: Bookman, 2000. 364p.
    
 2. **Medium**. *Design Pattern — Mediator*. Disponível em: [https://medium.com/qualyteam-engineering/design-pattern-mediator-6b4722b5a1ce](https://medium.com/qualyteam-engineering/design-pattern-mediator-6b4722b5a1ce).
 
