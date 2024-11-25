@@ -65,11 +65,7 @@ public:
         nextHandler = handler;
     }
 
-    virtual void handle(const string& request) {
-        if (nextHandler) {
-            nextHandler->handle(request);
-        }
-    }
+    virtual void handle(const string& request) = 0;
 };
 #endif
 ```
