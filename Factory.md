@@ -13,8 +13,8 @@ Isso é interessante para o crescimento desse comércio. Mas como começar esse 
 ### Solução do problema proposta pelo padrão
 Por meio do pensamento de padrão de projeto Factory, propõem-se
 - A criação de uma **interface comum** para os pratos: como a superclasse "Pratos mexicanos" que define métodos comuns a todos os pratos.
-- Implementação de pratos específicos: cada prato tem sua receita específica e seu próprio conjunto de instruções sobre como seguir a sua criação.
-- Fábrica de pratos: cria-se uma fábrica de pratos solicitados, seja taco ou nachos que irá receber o pedido e criá-lo conforme sua receita.
+- Implementação de **pratos específicos**: cada prato tem sua receita específica e seu **próprio conjunto de instruções** sobre como seguir a sua criação.
+- Fábrica de pratos: cria-se uma fábrica de pratos solicitados, seja taco ou nachos que irá receber o pedido e criá-lo conforme sua **receita**.
 - Uso da fábrica: No cotidiano do restaurante, eles irão preparam as comidas conforme o pedido dos clientes se moldando na receita específica hora taco, hora nachos.
 
 Sendo assim, apresenta-se o ideia de existir um método fábrica que realizará a criação de novos pratos ao menu, como burritos ou quesadilhas, sem a necessidade de reestruturar o processo do restaurante. Isso é possível por meio de um planejamento mais genérico do negócio no ramo de comidas mexicanas e com seus pratos, como uma grande fábrica. Assim, a ampliação do menu torna-se mais fácil e flexível.
