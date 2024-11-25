@@ -4,12 +4,6 @@
 
 &nbsp;&nbsp; O padrão de projeto Template Method é um padrão comportamental que define a estrutura básica de um algoritmo em uma classe abstrata, permitindo que as subclasses implementem detalhes específicos do algoritmo sem alterar sua estrutura geral. Este padrão é particularmente útil quando temos um algoritmo que deve ser executado em etapas bem definidas, mas algumas dessas etapas variam dependendo do contexto
 
-### Diagrama De Classes
-
-&nbsp;&nbsp; No diagrama, a classe `reportGenerator` define o método `generateReport()` como abstrato, indicando que as subclasses devem fornecer a implementação específica. A classe reportGenerator também define os métodos `fetchData()`, `processContent()`, e `formatReport()`, que são herdados pelas subclasses `Text Report` e `PDF Report`. Essas subclasses implementam os métodos herdados de acordo com suas necessidades específicas.
-
-![241123_13h01m31s_screenshot](https://github.com/user-attachments/assets/e4660292-fb83-4bf0-98c4-49b1f03df997)
-  
 ### Problema que o padrão objetiva resolver
 
 &nbsp;&nbsp; O Template Method resolve vários problemas comuns no desenvolvimento de software:
@@ -22,6 +16,16 @@
 
 &nbsp;&nbsp; O padrão Template Method define um "esqueleto" do algoritmo em uma classe abstrata, com métodos concretos (que não mudam) e métodos abstratos ou hooks (que podem ser sobrescritos pelas subclasses). Assim, subclasses podem fornecer implementações específicas para algumas partes do algoritmo sem alterar sua estrutura global.
 
+### Diagramas De Classes
+
+&nbsp;&nbsp; No diagrama abaixo, a classe `reportGenerator` define o método `generateReport()` como abstrato, indicando que as subclasses devem fornecer a implementação específica. A classe reportGenerator também define os métodos `fetchData()`, `processContent()`, e `formatReport()`, que são herdados pelas subclasses `Text Report` e `PDF Report`. Essas subclasses implementam os métodos herdados de acordo com suas necessidades específicas.
+
+![241123_13h01m31s_screenshot](https://github.com/user-attachments/assets/e4660292-fb83-4bf0-98c4-49b1f03df997)
+
+&nbsp;&nbsp; No diagrama abaixo, a classe `BebidaQuente` define os métodos `infundir()` e `condimentar()` como abstratos, para serem definidos nas subclasses, além disso `BebidaQuente` também define os métodos `preparar()`, `ferverAgua()`, e `despejarNaXicara()`, que são herdados pelas subclasses `Cafe` e `Cha`.
+
+![image](https://github.com/user-attachments/assets/353811d4-1baf-4aa1-87e7-bd8b2e08aa01)
+
 ### Estrutura
 &nbsp;&nbsp; A estrutura do Template Method envolve os seguintes componentes:
 
@@ -30,9 +34,144 @@
 * **Subclasses Concretas:** Implementam os métodos abstratos definidos na classe abstrata, fornecendo a funcionalidade específica.
 
 ### Exemplos de Código
-![codeimage-snippet_23](https://github.com/user-attachments/assets/5c3b01ad-3841-4571-a0e0-530019f3b4c7)
-![codeimage-snippet_23 (1)](https://github.com/user-attachments/assets/cd18668a-4af1-439c-aa71-c5e41d85a1c2)
 
+&nbsp;&nbsp; Text Report:
+```cpp
+#include <iostream>
+
+// Classe abstrata reportGenerator
+class reportGenerator {
+public:
+    // Método template
+    void generateReport() {
+        fetchData();
+        processContent();
+        formatReport();
+    }
+
+    // Métodos abstratos
+    virtual void fetchData() = 0;
+    virtual void processContent() = 0;
+    virtual void formatReport() = 0;
+};
+
+// Classe derivada TextReport
+class TextReport : public reportGenerator {
+public:
+    void fetchData() override {
+        std::cout << "Fetching data for Text Report..." << std::endl;
+    }
+
+    void processContent() override {
+        std::cout << "Processing content for Text Report..." << std::endl;
+    }
+
+    void formatReport() override {
+        std::cout << "Formatting Text Report..." << std::endl;
+    }
+};
+
+// Classe derivada PDFReport
+class PDFReport : public reportGenerator {
+public:
+    void fetchData() override {
+        std::cout << "Fetching data for PDF Report..." << std::endl;
+    }
+
+    void processContent() override {
+        std::cout << "Processing content for PDF Report..." << std::endl;
+    }
+
+    void formatReport() override {
+        std::cout << "Formatting PDF Report..." << std::endl;
+    }
+};
+
+int main() {
+    reportGenerator* report;
+
+    // Gerar Text Report
+    report = new TextReport();
+    report->generateReport();
+    delete report;
+
+    // Gerar PDF Report
+    report = new PDFReport();
+    report->generateReport();
+    delete report;
+
+    return 0;
+}
+```
+
+&nbsp;&nbsp; Bebida Quente:
+
+```cpp
+#include <iostream>
+
+class BebidaQuente {
+public:
+    // Método template
+    void preparar() {
+        ferverAgua();
+        infundir();
+        despejarNaXicara();
+        condimentar();
+    }
+
+    void ferverAgua() {
+        std::cout << "Fervendo água" << std::endl;
+    }
+
+    void despejarNaXicara() {
+        std::cout << "Despejando na xícara" << std::endl;
+    }
+
+    // Métodos abstratos
+    virtual void infundir() = 0;
+    virtual void condimentar() = 0;
+};
+
+// Classe derivada Cafe
+class Cafe : public BebidaQuente {
+public:
+    void infundir() override {
+        std::cout << "Infundindo café" << std::endl;
+    }
+
+    void condimentar() override {
+        std::cout << "Adicionando açúcar e leite ao café" << std::endl;
+    }
+};
+
+// Classe derivada Cha
+class Cha : public BebidaQuente {
+public:
+    void infundir() override {
+        std::cout << "Infundindo chá" << std::endl;
+    }
+
+    void condimentar() override {
+        std::cout << "Adicionando limão ao chá" << std::endl;
+    }
+};
+
+int main() {
+    BebidaQuente* bebida1 = new Cafe();
+    BebidaQuente* bebida2 = new Cha();
+
+    std::cout << "Preparando café:" << std::endl;
+    bebida1->preparar();
+
+    std::cout << "\nPreparando chá:" << std::endl;
+    bebida2->preparar();
+
+    delete bebida1;
+    delete bebida2;
+
+    return 0;
+}
+```
 ### Vantagens do Padrão
 * **Reutilização:** Reduz a duplicação de código para a lógica comum.
 * **Extensibilidade:** Permite adicionar novos comportamentos sem alterar a estrutura existente.
@@ -59,7 +198,7 @@
 ***
 
 ### Referências:
-* [C# Design Pattern: Template Method](https://dev.to/develop4us/c-design-pattern-template-method-portugues-372e)
-* [Template Method](https://refactoring.guru/pt-br/design-patterns/template-method)
-* [Padrão de Projeto Template Method em Java](https://www.devmedia.com.br/padrao-de-projeto-template-method-em-java/26656)
+1. JUAREZ JÚNIOR. C# Design Pattern: Template Method (Portugues). Disponível em: <https://dev.to/develop4us/c-design-pattern-template-method-portugues-372e>.
+2. Template Method. Disponível em: <https://refactoring.guru/pt-br/design-patterns/template-method>.
+3. Padrão de Projeto Template Method em Java. Disponível em: <https://www.devmedia.com.br/padrao-de-projeto-template-method-em-java/26656>
 
