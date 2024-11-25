@@ -48,17 +48,17 @@ class Ventilador:
     def desligar(self):
         print("O ventilador foi desligado.")
 
-
 class LuzLigar(Command):
     def __init__(self, luz):
         self.luz = luz
 
     def execute(self):
         self.luz.ligar()
+        print("Comando: Ligar a luz executado.")
 
     def undo(self):
         self.luz.desligar()
-
+        print("Comando: Ligar a luz desfeito.")
 
 class LuzDesligar(Command):
     def __init__(self, luz):
@@ -66,10 +66,11 @@ class LuzDesligar(Command):
 
     def execute(self):
         self.luz.desligar()
+        print("Comando: Desligar a luz executado.")
 
     def undo(self):
         self.luz.ligar()
-
+        print("Comando: Desligar a luz desfeito.")
 
 class VentiladorLigar(Command):
     def __init__(self, ventilador):
@@ -77,10 +78,11 @@ class VentiladorLigar(Command):
 
     def execute(self):
         self.ventilador.ligar()
+        print("Comando: Ligar o ventilador executado.")
 
     def undo(self):
         self.ventilador.desligar()
-
+        print("Comando: Ligar o ventilador desfeito.")
 
 class VentiladorDesligar(Command):
     def __init__(self, ventilador):
@@ -88,10 +90,11 @@ class VentiladorDesligar(Command):
 
     def execute(self):
         self.ventilador.desligar()
+        print("Comando: Desligar o ventilador executado.")
 
     def undo(self):
         self.ventilador.ligar()
-
+        print("Comando: Desligar o ventilador desfeito.")
 
 class ControleRemoto:
     def __init__(self):
@@ -100,6 +103,7 @@ class ControleRemoto:
 
     def definir_comando(self, command):
         self.command = command
+        print("Comando definido.")
 
     def apertar_botao(self):
         if self.command:
@@ -110,31 +114,47 @@ class ControleRemoto:
         if self.last_command:
             self.last_command.undo()
 
-
 if __name__ == "__main__":
     luz = Luz()
     ventilador = Ventilador()
 
-   
     luz_ligar = LuzLigar(luz)
     luz_desligar = LuzDesligar(luz)
     ventilador_ligar = VentiladorLigar(ventilador)
     ventilador_desligar = VentiladorDesligar(ventilador)
 
-    
     remoto = ControleRemoto()
 
-   
-    print("=== Controlando a luz ===")
-    remoto.definir_comando(luz_ligar)
-    remoto.apertar_botao()  
-    remoto.desfazer_comando()  
+    while True:
+        print("\n=== Menu de Controle Remoto ===")
+        print("1. Ligar a luz")
+        print("2. Desligar a luz")
+        print("3. Ligar o ventilador")
+        print("4. Desligar o ventilador")
+        print("5. Desfazer última ação")
+        print("6. Sair")
+        opcao = input("Escolha uma opção: ")
 
-    
-    print("\n=== Controlando o ventilador ===")
-    remoto.definir_comando(ventilador_ligar)
-    remoto.apertar_botao()  
-    remoto.desfazer_comando()  
+        if opcao == '1':
+            remoto.definir_comando(luz_ligar)
+            remoto.apertar_botao()
+        elif opcao == '2':
+            remoto.definir_comando(luz_desligar)
+            remoto.apertar_botao()
+        elif opcao == '3':
+            remoto.definir_comando(ventilador_ligar)
+            remoto.apertar_botao()
+        elif opcao == '4':
+            remoto.definir_comando(ventilador_desligar)
+            remoto.apertar_botao()
+        elif opcao == '5':
+            remoto.desfazer_comando()
+        elif opcao == '6':
+            print("Saindo...")
+            break
+        else:
+            print("Opção inválida. Tente novamente.")
+
 ```
 No código acima, é exemplificado o uso do padrão de projeto Command através de um controle remoto, em que possui opções para ligar e desligar, tanto o ventilador como a luz.
 
