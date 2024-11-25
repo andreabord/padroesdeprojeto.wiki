@@ -171,4 +171,8 @@ No código acima, é exemplificado o uso do padrão de projeto Command através 
 ## Conclusão
 O padrão Command separa o objeto que solicita uma ação do objeto que sabe como realizá-la. No centro dessa separação está o objeto de comando, que encapsula um receptor responsável por executar uma ação específica. O invocador, por sua vez, utiliza o método execute() do comando para acionar a operação desejada no receptor, promovendo uma estrutura flexível e desacoplada.
 
+## Referências
+- **Devmedia**. *Padrão de Projeto Command em Java*. Disponível em: (https://www.devmedia.com.br/padrao-de-projeto-command-em-java/26456)
+- **Refactoring Guru**. *Command*. Disponível em: (https://refactoring.guru/pt-br/design-patterns/command)
+
 
