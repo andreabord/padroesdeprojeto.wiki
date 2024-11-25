@@ -12,40 +12,41 @@ As principais utilizações ocorrem quando é necessário utilizar códigos de t
 O Padrão Adapter atua como uma ponte entre duas interfaces incompatíveis. Ele traduz as chamadas geradas pelo cliente para a interfase utilizada pela clase destino. Toda a lógica por trás das conversões necessárias fica encapsulada dentro da classe adaptadora, sem que seja necessário alterar o código das classes originais.
 
 ### Exemplo de código
+```python
+# Interface esperada pelo cliente
+class DrawShape:
+    def draw(self, x1, y1, x2, y2):
+        print(f"Desenhando retângulo vértices nos pontos ({x1}, {y1}) e ({x2}, {y2})")
 
-`# Interface esperada pelo cliente`
-`class DrawShape:`
-    `def draw(self, x1, y1, x2, y2):`
-        `print(f"Desenhando retângulo vértices nos pontos ({x1}, {y1}) e ({x2}, {y2})")`
+# Classe legada com uma interface incompatível
+class LegacyRectangle:
+    def display(self, x, y, width, height):
+        print(f"Desenhando retângulo na posição ({x}, {y}) com largura {width} e altura {height}")
 
-`# Classe legada com uma interface incompatível`
-`class LegacyRectangle:`
-    `def display(self, x, y, width, height):`
-        `print(f"Desenhando retângulo na posição ({x}, {y}) com largura {width} e altura {height}")`
+# Adapter que faz a ponte entre DrawShape e LegacyRectangle
+class RectangleAdapter(DrawShape):
+    def __init__(self, adaptee):
+        self.adaptee = adaptee
 
-`# Adapter que faz a ponte entre DrawShape e LegacyRectangle`
-`class RectangleAdapter(DrawShape):`
-    `def __init__(self, adaptee):`
-        `self.adaptee = adaptee`
+    def draw(self, x1, y1, x2, y2):
+        x = x1
+        y = y1
+        width = x2 - x1
+        height = y2 - y1
+        # Converte a chamada para o método esperado pela classe legada
+        self.adaptee.display(x, y, width, height)
 
-    `def draw(self, x1, y1, x2, y2):`
-        `x = x1`
-        `y = y1`
-        `width = x2 - x1`
-        `height = y2 - y1`
-        `# Converte a chamada para o método esperado pela classe legada`
-        `self.adaptee.display(x, y, width, height)`
+# Cliente que usa a interface esperada
+def client_code(shape: DrawShape):
+    shape.draw(10, 20, 30, 40)
 
-`# Cliente que usa a interface esperada`
-`def client_code(shape: DrawShape):`
-    `shape.draw(10, 20, 30, 40)`
+# Uso do padrão Adapter
+legacy_rectangle = LegacyRectangle()
+adapter = RectangleAdapter(legacy_rectangle)
 
-`# Uso do padrão Adapter`
-`legacy_rectangle = LegacyRectangle()`
-`adapter = RectangleAdapter(legacy_rectangle)`
-
-`# O cliente pode usar o adaptador sem saber que existe uma classe legada`
-`client_code(adapter)`
+# O cliente pode usar o adaptador sem saber que existe uma classe legada
+client_code(adapter)
+```
 
 ### Diagrama de Classes
 
