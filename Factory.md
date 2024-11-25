@@ -5,7 +5,7 @@ O Factory Method é um padrão de projeto que delega a responsabilidade de cria�
 ### Definição
 O Factory Method é um padrão de projeto criacional que fornece uma interface para criar objetos em uma classe-mãe, permitindo que as subclasses decidam qual classe instanciar.  Ele resolve o problema de dependência direta de código cliente em classes concretas, promovendo maior flexibilidade e facilitando a extensão do sistema. Em vez de criar objetos diretamente com _**new**_, o Factory Method encapsula o processo de criação em um método, cuja implementação pode ser customizada por subclasses.
 ### Diagrama de Classes
-![EngSoft drawio](https://github.com/user-attachments/assets/d099b07f-5883-4fc4-ae56-3f919d58907d)
+![EngSoft drawio](https://github.com/user-attachments/assets/88f4bbc6-9e4e-4892-aba7-2ea4d0e657fd)
 ### Problema que o padrão objetiva resolver
 Imagina-se a seguinte situação, um restaurante de comida mexicana inicia seu negócio com tacos e começa a crescer nos pedidos. Até que um dia o restaurante fica tão famoso que seus clientes começam a pedir por outro prato deles, nachos. 
 Isso é interessante para o crescimento desse comércio. Mas como começar esse novo ramo de nachos sendo que todo o planejamento deles se baseou em servir apenas tacos. Isso exigiria uma mudança em toda a organização do restaurante. E se no futuro essa empresa conseguisse lidar com esse problema momentaneamente para uma receita nova, caso ela continue a crescer deveria passar por todo esse processo de remodelação novamente.
