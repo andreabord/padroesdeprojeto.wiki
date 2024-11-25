@@ -1,6 +1,6 @@
 # Abraão Sacaia - João José
 
-## Prototype
+## Padrão de Projeto - Prototype
 
 O padrão de projeto `Prototype` pertence à categoria dos criacionais e possibilita a criação de novos objetos a partir de cópias de instâncias já existentes, evitando a dependência direta do código com as classes dessas instâncias. Assim como herança os objetos podem herdar propriedades ou métodos de outros objetos. O prototype permite mudar o comportamento de um objeto adicionando métodos ou propriedades sem a necessidade de alterar o objeto original.
 
