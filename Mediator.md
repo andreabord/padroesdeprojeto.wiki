@@ -2,6 +2,12 @@
 
 O **padrão Mediator** é um padrão de design comportamental que centraliza a comunicação entre os componentes de um sistema. Em vez de os objetos interagirem diretamente entre si, eles se comunicam através de um **mediador**, que facilita e coordena as trocas de informações.
 
+## Intenção
+
+Definir um objeto que encapsula como um conjunto de objetos interage. O Mediator promove o acoplamento fraco ao evitar que os objetos se refiram  uns aos outros explicitamente e permite variar suas interações independentemente.
+
+![Texto alternativo](https://drive.google.com/uc?id=13OyZKhYFvKzjAmG39JGcrPp4TgNvd_cm)
+
 ## Estrutura de um Sistema Baseado no Padrão Mediator
 
 1. **Mediator**: Componente central que orquestra a comunicação entre os colegas (objetos). Ele define os métodos para mediar a troca de informações entre os participantes, de forma que eles não precisem se conhecer diretamente.
@@ -88,6 +94,9 @@ mediator.set_curtains(curtains)
 lights.adjust("on")
 curtains.adjust("open")
 ```
+
+Você pode testar esse código nesse [link](https://colab.research.google.com/drive/1-WNX3HTC5jxcd0ZFPo5r4EwDxQWJfXaa?usp=sharing)
+
 ### Diagrama de classes
 ```mermaid
 classDiagram
@@ -111,7 +120,7 @@ O padrão Mediator é uma solução eficaz para sistemas que exigem comunicaçã
 
 ## Referências
 
-1. **Gamma, E., Helm, R., Johnson, R., & Vlissides, J.** (1994). *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley.
+1. **Gamma, Erich et al.** *Padrões de projeto: soluções reutilizáveis de software orientado a objetos.* São Paulo: Pearson, 2000.
    
 2. **Medium**. *Design Pattern — Mediator*. Disponível em: [https://medium.com/qualyteam-engineering/design-pattern-mediator-6b4722b5a1ce](https://medium.com/qualyteam-engineering/design-pattern-mediator-6b4722b5a1ce).
 
