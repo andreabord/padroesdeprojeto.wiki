@@ -6,7 +6,13 @@ O **padrão Mediator** é um padrão de design comportamental que centraliza a c
 
 Definir um objeto que encapsula como um conjunto de objetos interage. O Mediator promove o acoplamento fraco ao evitar que os objetos se refiram  uns aos outros explicitamente e permite variar suas interações independentemente.
 
-![Texto alternativo](https://drive.google.com/uc?id=13OyZKhYFvKzjAmG39JGcrPp4TgNvd_cm)
+## Estrutura
+
+![Imagem](https://drive.google.com/uc?id=1RQH5q3MXPsZEnllLHK9SorZLs7zpSBvU)
+
+Uma estrutura de objeto típica pode se assemelhar à seguinte:
+
+![Imagem](https://drive.google.com/uc?id=1Bt4JoeF9uI1U5zqsH0CRbMdJ2O7wn_Ka)
 
 ## Estrutura de um Sistema Baseado no Padrão Mediator
 
