@@ -215,3 +215,14 @@ Contém um método estático calculateTotalpara calcular a taxa total de serviç
 ## Diagrama de classe
 
 Esse diagrama foi elaborado no LucidChart
+
+![Visitor](C:\Users\Ducher\Desktop\Engenharia de Software\t2)
+
+## Conclusão 
+Em suma, O padrão Visitor permite que você execute uma operação sobre um conjunto de objetos com diferentes classes ao ter o objeto visitante implementando diversas variantes da mesma operação, que correspondem a todas as classes alvo. 
+A principal vantagem é a adesão ao princípio da responsabilidade única e ao princípio aberto/fechado, permitindo que novas funcionalidades sejam introduzidas sem impactar diretamente as classes de veículos já existentes. Além disso, a organização clara facilita a legibilidade e o entendimento, essencial para sistemas escaláveis e robustos.
+
+## Referências
+* Valente, Marco Tulio. Engenharia de Software
+Moderna. 2020.
+* https://www.javatpoint.com/visitor-design-pattern-java
