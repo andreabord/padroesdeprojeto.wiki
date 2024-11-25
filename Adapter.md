@@ -12,7 +12,7 @@ As principais utilizações ocorrem quando é necessário utilizar códigos de t
 O Padrão Adapter atua como uma ponte entre duas interfaces incompatíveis. Ele traduz as chamadas geradas pelo cliente para a interfase utilizada pela clase destino. Toda a lógica por trás das conversões necessárias fica encapsulada dentro da classe adaptadora, sem que seja necessário alterar o código das classes originais.
 
 ### Exemplo de código
-Neste exemplo, o cliente utiliza uma interface para dezenhar uma figura retangular na tela, mas a classe legada que faz esse desenho é incompatível com a interface utilizada:
+Neste exemplo, o cliente utiliza uma interface para dezenhar uma figura retangular na tela, mas a classe legada que faz esse desenho é incompatível com a interface utilizada, sendo necessária a utilização de um adaptador:
 ```python
 # Interface esperada pelo cliente
 class DrawShape:
