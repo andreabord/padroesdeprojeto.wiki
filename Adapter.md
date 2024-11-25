@@ -12,11 +12,12 @@ As principais utilizações ocorrem quando é necessário utilizar códigos de t
 O Padrão Adapter atua como uma ponte entre duas interfaces incompatíveis. Ele traduz as chamadas geradas pelo cliente para a interfase utilizada pela clase destino. Toda a lógica por trás das conversões necessárias fica encapsulada dentro da classe adaptadora, sem que seja necessário alterar o código das classes originais.
 
 ### Exemplo de código
+Neste exemplo, o cliente utiliza uma interface para dezenhar uma figura retangular na tela, mas a classe legada que faz esse desenho é incompatível com a interface utilizada:
 ```python
 # Interface esperada pelo cliente
 class DrawShape:
     def draw(self, x1, y1, x2, y2):
-        print(f"Desenhando retângulo vértices nos pontos ({x1}, {y1}) e ({x2}, {y2})")
+        pass
 
 # Classe legada com uma interface incompatível
 class LegacyRectangle:
@@ -36,16 +37,23 @@ class RectangleAdapter(DrawShape):
         # Converte a chamada para o método esperado pela classe legada
         self.adaptee.display(x, y, width, height)
 
-# Cliente que usa a interface esperada
-def client_code(shape: DrawShape):
-    shape.draw(10, 20, 30, 40)
+# Classe cliente que utiliza objetos que implementam DrawShape
+class Client:
+    def __init__(self, shape: DrawShape):
+        self.shape = shape
+
+    def render(self):
+        # Exemplo de renderização utilizando a interface DrawShape
+        print("Cliente: Solicitando desenho do shape...")
+        self.shape.draw(10, 20, 30, 40)
 
 # Uso do padrão Adapter
 legacy_rectangle = LegacyRectangle()
 adapter = RectangleAdapter(legacy_rectangle)
 
 # O cliente pode usar o adaptador sem saber que existe uma classe legada
-client_code(adapter)
+client = Client(adapter)
+client.render()
 ```
 
 ### Diagrama de Classes
