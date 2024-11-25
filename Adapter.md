@@ -58,6 +58,9 @@ client.render()
 
 ### Diagrama de Classes
 
+![diagrama](https://github.com/user-attachments/assets/24cc422c-d4ad-4106-ba44-c0366531a7b8)
+
+
 ### Conclusão
 
 ### Referências
