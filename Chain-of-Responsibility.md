@@ -74,6 +74,7 @@ public:
 };
 #endif
 ```
+---
 ConcreteHandlers.h
 ```c++
 #include "Handler.h"
@@ -112,6 +113,7 @@ public:
     }
 };
 ```
+---
 main.cpp
 ```c++
 #include "ConcreteHandlers.h"
