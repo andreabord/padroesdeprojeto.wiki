@@ -50,7 +50,7 @@ class Ventilador:
     def desligar(self):
         print("O ventilador foi desligado.")
 
-# Comando concreto para ligar a luz
+
 class LuzLigar(Command):
     def __init__(self, luz):
         self.luz = luz
@@ -61,7 +61,7 @@ class LuzLigar(Command):
     def undo(self):
         self.luz.desligar()
 
-# Comando concreto para desligar a luz
+
 class LuzDesligar(Command):
     def __init__(self, luz):
         self.luz = luz
@@ -72,7 +72,7 @@ class LuzDesligar(Command):
     def undo(self):
         self.luz.ligar()
 
-# Comando concreto para ligar o ventilador
+
 class VentiladorLigar(Command):
     def __init__(self, ventilador):
         self.ventilador = ventilador
@@ -83,7 +83,7 @@ class VentiladorLigar(Command):
     def undo(self):
         self.ventilador.desligar()
 
-# Comando concreto para desligar o ventilador
+
 class VentiladorDesligar(Command):
     def __init__(self, ventilador):
         self.ventilador = ventilador
@@ -94,7 +94,7 @@ class VentiladorDesligar(Command):
     def undo(self):
         self.ventilador.ligar()
 
-# Invocador: Controle remoto
+
 class ControleRemoto:
     def __init__(self):
         self.command = None
@@ -112,33 +112,42 @@ class ControleRemoto:
         if self.last_command:
             self.last_command.undo()
 
-# Teste do padrão Command
+
 if __name__ == "__main__":
-    # Receptores
     luz = Luz()
     ventilador = Ventilador()
 
-    # Comandos
+   
     luz_ligar = LuzLigar(luz)
     luz_desligar = LuzDesligar(luz)
     ventilador_ligar = VentiladorLigar(ventilador)
     ventilador_desligar = VentiladorDesligar(ventilador)
 
-    # Controle remoto
+    
     remoto = ControleRemoto()
 
-    # Controlando a luz
+   
     print("=== Controlando a luz ===")
     remoto.definir_comando(luz_ligar)
     remoto.apertar_botao()  # Liga a luz
     remoto.desfazer_comando()  # Desfaz (desliga a luz)
 
-    # Controlando o ventilador
+    
     print("\n=== Controlando o ventilador ===")
     remoto.definir_comando(ventilador_ligar)
     remoto.apertar_botao()  # Liga o ventilador
     remoto.desfazer_comando()  # Desfaz (desliga o ventilador)
 ```
+No código acima, é exemplificado o uso do padrão de projeto Command através de um controle remoto, em que possui opções para ligar e desligar, tanto o ventilador como a luz.
+
+-Receptores: Luz e Ventilador são os objetos que executam as ações reais.
+-Comandos concretos: Cada comando (LuzLigar, LuzDesligar, etc.) encapsula uma ação específica para um receptor.
+-Invocador: O ControleRemoto utiliza os comandos sem precisar conhecer os detalhes das ações.
+-Flexibilidade: Novos comandos podem ser adicionados facilmente sem modificar os receptores ou o controle remoto.
+
+## Diagrama de Classes
+
+
 
 ## Conclusão
 O padrão Command separa o objeto que solicita uma ação do objeto que sabe como realizá-la. No centro dessa separação está o objeto de comando, que encapsula um receptor responsável por executar uma ação específica. O invocador, por sua vez, utiliza o método execute() do comando para acionar a operação desejada no receptor, promovendo uma estrutura flexível e desacoplada.
