@@ -81,7 +81,7 @@ public class NachosRestaurante : Restaurante
     }
 }
 ```
-# Exemplo em Uso
+**Exemplo em Uso**
 ```csharp
 // Programa principal
 class Program
