@@ -41,7 +41,6 @@ class Luz:
     def desligar(self):
         print("A luz foi desligada.")
 
-# Receptor 2: Ventilador
 class Ventilador:
     def ligar(self):
         print("O ventilador foi ligado.")
