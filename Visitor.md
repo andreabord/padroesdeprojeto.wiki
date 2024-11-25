@@ -10,7 +10,4 @@ O padrão sugere encapsular novos comportamentos de uma classe independente, em 
 Vamos criar um padrão para os veículos que foram submetidos à manutenção e visitados pelo inspetor que calcula a taxa de manutenção para cada veículo e as taxas totais de manutenção, incluindo todos os veículos.
 
 Vehicle.java
-public interface Vehicle {  
-//every vehicle goes under full service and the vehicle inspector calculates the total service charge   
-    int accept(VehicleInspector vehicleInspector);  
-}  
+
