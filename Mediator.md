@@ -1,5 +1,3 @@
-# Padrão Mediator
-
 ## Intenção
 
 Definir um objeto que encapsula como um conjunto de objetos interage. O Mediator promove o acoplamento fraco ao evitar que os objetos se refiram  uns aos outros explicitamente e permite variar suas interações independentemente.
