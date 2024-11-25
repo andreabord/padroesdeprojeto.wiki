@@ -45,7 +45,7 @@ Portanto, será implementada uma estrutura de classes distintas para cada tipo d
 
 ## CÓDIGO-FONTE
 
-Handler.h
+### Handler.h
 ```c++
 #ifndef HANDLER_H
 #define HANDLER_H
@@ -74,8 +74,7 @@ public:
 };
 #endif
 ```
----
-ConcreteHandlers.h
+### ConcreteHandlers.h
 ```c++
 #include "Handler.h"
 
@@ -113,8 +112,7 @@ public:
     }
 };
 ```
----
-main.cpp
+### main.cpp
 ```c++
 #include "ConcreteHandlers.h"
 
