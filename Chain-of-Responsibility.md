@@ -41,6 +41,7 @@ Portanto, será implementada uma estrutura de classes distintas para cada tipo d
 
 ## DIAGRAMA DE CLASSES
 
+![Diagrama](https://github.com/user-attachments/assets/80266097-c4f4-4484-bdae-ec249356e75b)
 
 ## CÓDIGO-FONTE
 
