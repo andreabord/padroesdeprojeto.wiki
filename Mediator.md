@@ -16,6 +16,18 @@ Utilize o padrão Mediator quando:
 * quando temos comportamentos distribuídos e esse comportamento deveria ser customizável
 
 
+## Estrutura
+
+1. **Mediator**: Componente central que orquestra a comunicação entre os colegas (objetos). Ele define os métodos para mediar a troca de informações entre os participantes, de forma que eles não precisem se conhecer diretamente.
+   
+2. **Colleagues**: São os objetos que se comunicam entre si através do mediador. Eles não sabem quem são os outros colegas, apenas interagem com o mediador.
+
+![Imagem](https://drive.google.com/uc?id=1RQH5q3MXPsZEnllLHK9SorZLs7zpSBvU)
+
+Uma estrutura de objeto típica pode se assemelhar à seguinte:
+
+![Imagem](https://drive.google.com/uc?id=1Bt4JoeF9uI1U5zqsH0CRbMdJ2O7wn_Ka)
+
 
 ## Problema que o Mediator resolve:
 
@@ -37,19 +49,6 @@ O **padrão Mediator** propõe **centralizar a comunicação** em um objeto inte
 * O mediador coordena as interações entre os objetos, definindo como eles devem reagir às ações uns dos outros.
 
 Com isso, o padrão **reduz a complexidade** das interações e melhora a **manutenibilidade e escalabilidade** do sistema, pois, ao modificar ou adicionar um novo objeto, você não precisa alterar as classes que interagem com ele diretamente — basta atualizar o mediador para que ele saiba como coordenar a comunicação entre os novos componentes.
-
-
-## Estrutura
-
-1. **Mediator**: Componente central que orquestra a comunicação entre os colegas (objetos). Ele define os métodos para mediar a troca de informações entre os participantes, de forma que eles não precisem se conhecer diretamente.
-   
-2. **Colleagues**: São os objetos que se comunicam entre si através do mediador. Eles não sabem quem são os outros colegas, apenas interagem com o mediador.
-
-![Imagem](https://drive.google.com/uc?id=1RQH5q3MXPsZEnllLHK9SorZLs7zpSBvU)
-
-Uma estrutura de objeto típica pode se assemelhar à seguinte:
-
-![Imagem](https://drive.google.com/uc?id=1Bt4JoeF9uI1U5zqsH0CRbMdJ2O7wn_Ka)
 
 
 ## Exemplo de Aplicação do Padrão Mediator
