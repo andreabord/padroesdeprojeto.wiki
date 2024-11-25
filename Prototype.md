@@ -77,7 +77,7 @@ console.log(product_1.applyDiscount(10));
 
 O padrão Prototype é um conceito criacional que permite criar novos objetos a partir de clones de instâncias existentes, promovendo flexibilidade e reutilização. Em JavaScript, o método prototípico foi usado para adicionar dinamicamente o método `applyDiscount` à classe `Product`, permitindo modificar o preço de produtos sem alterar a classe original. Essa abordagem facilita personalizações rápidas e manutenção do código.
 
-##Referências
+## Referências
 
 https://refactoring.guru/pt-br/design-patterns
 
