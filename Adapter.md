@@ -62,6 +62,7 @@ client.render()
 
 
 ### Conclusão
+O padrão de projeto Adapter é muito útil para facilitar a integração de sistemas ou bibliotecas que foram desenvolvidas separadamente e possuem interfaces incompatíveis. Promove o princípio da reutilização e resolve o problema de código legado, permitindo a utilização desses códigos sem a necessidade de alterar o código original, além de favorecer o desacoplamento, uma vez que o cliente não precisa saber que está usando um adaptador, ele interage apenas com a interface esperada. Mas é importante observar que o padrão pode introduzir complexidade adicional ao sistema uma vez que é necessário adicionar novas interfaces e classes, sendo necessário avaliar se outras alternativas como refatoração não podem ser mais apropriadas.
 
 ### Referências
 - Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley.
