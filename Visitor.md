@@ -1,4 +1,3 @@
-# Ducher & Moises
 # Padrão de projeto Visitor
 ## Propósito do projeto Visitor
 O padrão Visitor é um padrão comportamental que permite separar um algoritmo de um objeto estruturado em que ele opera. É um padrão que representa uma operação a ser executada sobre os elementos da estrutura de um objeto. O Visitor permite adicionar novos comportamentos a uma estrutura de objetos existente sem alterar essa estrutura.
@@ -6,6 +5,13 @@ O padrão Visitor é um padrão comportamental que permite separar um algoritmo 
 Várias operações diferentes e variadas, precisam ser executadas em objetos que compõem uma estrutura heterogênea. A intenção é evitar sobrecarregar as classes  desses objetos com outras responsabilidades. O objetivo é implementar as operações sem necessidade de identificar claramente o tipo de cada objeto na estrutura.
 ## Solução para resolver o problema
 O padrão sugere encapsular novos comportamentos de uma classe independente, em vez de incorporá-los diretamente às classes já existentes. Com isso, o objeto original que deveria realizar a operação é enviado como argumento para um dos métodos visitantes, permitindo o acesso de todas as informações relevantes do objeto necessário para realizar o comportamento.
+
+## Diagrama de classe
+
+Esse diagrama foi elaborado no LucidChart
+
+![diagrama](https://github.com/user-attachments/assets/89c2b203-0d24-40bf-acb5-aae77f319382)
+
 ## Código Fonte 
 Vamos criar um padrão para os veículos que foram submetidos à manutenção e visitados pelo inspetor que calcula a taxa de manutenção para cada veículo e as taxas totais de manutenção, incluindo todos os veículos.
 
@@ -213,13 +219,6 @@ Define a lógica para calcular as taxas de serviço com base nas propriedades es
 Atua como cliente para demonstrar como o Padrão de Visitante pode ser usado.
 Contém um método estático calculateTotalpara calcular a taxa total de serviço para uma série de veículos.
 
-## Diagrama de classe
-
-Esse diagrama foi elaborado no LucidChart
-
-![diagrama](https://github.com/user-attachments/assets/89c2b203-0d24-40bf-acb5-aae77f319382)
-
-
 ## Conclusão 
 Em suma, O padrão Visitor permite que você execute uma operação sobre um conjunto de objetos com diferentes classes ao ter o objeto visitante implementando diversas variantes da mesma operação, que correspondem a todas as classes alvo. 
 A principal vantagem é a adesão ao princípio da responsabilidade única e ao princípio aberto/fechado, permitindo que novas funcionalidades sejam introduzidas sem impactar diretamente as classes de veículos já existentes. Além disso, a organização clara facilita a legibilidade e o entendimento, essencial para sistemas escaláveis e robustos.
@@ -227,4 +226,6 @@ A principal vantagem é a adesão ao princípio da responsabilidade única e ao 
 ## Referências
 * Valente, Marco Tulio. Engenharia de Software
 Moderna. 2020.
-* https://www.javatpoint.com/visitor-design-pattern-java
+* Visitor Design Pattern Java - Javatpoint. Disponível em: <https://www.javatpoint.com/visitor-design-pattern-java>.
+
+# Feito por Ducher & Moises
