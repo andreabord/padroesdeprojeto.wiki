@@ -29,7 +29,7 @@ Uma estrutura de objeto típica pode se assemelhar à seguinte:
 ![Imagem](https://drive.google.com/uc?id=1Bt4JoeF9uI1U5zqsH0CRbMdJ2O7wn_Ka)
 
 
-## Problema que o Mediator resolve:
+## Problema que o Mediator objetiva resolver:
 
 Em sistemas complexos, onde vários objetos precisam interagir entre si, a **comunicação direta entre objetos** pode se tornar difícil de gerenciar, principalmente quando os objetos têm muitos relacionamentos. A dificuldade surge de:
 
