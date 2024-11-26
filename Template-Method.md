@@ -1,5 +1,3 @@
-# Template Method (Samuel && Gabriel)
-
 ### Definição 
 
 &nbsp;&nbsp; O padrão de projeto Template Method é um padrão comportamental que define a estrutura básica de um algoritmo em uma classe abstrata, permitindo que as subclasses implementem detalhes específicos do algoritmo sem alterar sua estrutura geral. Este padrão é particularmente útil quando temos um algoritmo que deve ser executado em etapas bem definidas, mas algumas dessas etapas variam dependendo do contexto
@@ -194,6 +192,11 @@ int main() {
 
 &nbsp;&nbsp; O padrão de projeto Template Method é um bom método para definir a estrutura básica de um algoritmo em uma classe abstrata, permitindo que subclasses implementem detalhes específicos sem alterar a estrutura geral. Ele resolve problemas comuns como a duplicação de código, garantindo consistência e facilitando a extensão do comportamento. A estrutura do Template Method envolve uma classe abstrata que define o método template, métodos abstratos que são implementados pelas subclasses e subclasses concretas que fornecem a funcionalidade específica. O Template Method é útil quando várias classes precisam executar uma sequência fixa de operações com implementações específicas para algumas etapas, garantindo que a estrutura geral do algoritmo permaneça consistente.
 
+
+***
+Autores: 
+* Samuel Alves de Oliveira Rovida
+* Gabriel Acosta Paes Rodríguez
 
 ***
 
