@@ -200,3 +200,5 @@ Esse padrão é particularmente útil em cenários onde objetos precisam coorden
 ## Autor
 
 Maurício Darabas Ronzani
+
+Graduando em Engenharia de Computação
