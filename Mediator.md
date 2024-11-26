@@ -59,86 +59,6 @@ Com isso, o padrão **reduz a complexidade** das interações e melhora a **manu
 
 Vamos imaginar um sistema simples de **controle de luzes e cortinas**, onde a comunicação entre os dispositivos deve ser gerenciada por um mediador.
 
-### 1. Definição do Mediador:
-
-O mediador é o centro de comunicação. Ele coordena como as luzes e as cortinas devem reagir quando o usuário interage com um dos dispositivos.
-
-```python
-class Mediator:
-    def __init__(self):
-        self.lights = None
-        self.curtains = None
-
-    def set_lights(self, lights):
-        self.lights = lights
-
-    def set_curtains(self, curtains):
-        self.curtains = curtains
-
-    def adjust_lights(self, state):
-        if state == "on":
-            self.lights.turn_on()
-        else:
-            self.lights.turn_off()
-
-    def adjust_curtains(self, state):
-        if state == "open":
-            self.curtains.open()
-        else:
-            self.curtains.close()
-```
-
-### Definição dos colegas luz e cortina
-```python
-class Lights:
-    def __init__(self, mediator):
-        self.mediator = mediator
-
-    def turn_on(self):
-        print("Lights are now ON")
-
-    def turn_off(self):
-        print("Lights are now OFF")
-
-    def adjust(self, state):
-        self.mediator.adjust_lights(state)
-
-
-class Curtains:
-    def __init__(self, mediator):
-        self.mediator = mediator
-
-    def open(self):
-        print("Curtains are now OPEN")
-
-    def close(self):
-        print("Curtains are now CLOSED")
-
-    def adjust(self, state):
-        self.mediator.adjust_curtains(state)
-```
-
-### Exemplo de interação entre objetos e mediador
-```python
-# Criação do mediador
-mediator = Mediator()
-
-# Criação das luzes e cortinas, passando o mediador
-lights = Lights(mediator)
-curtains = Curtains(mediator)
-
-# Registrando as luzes e cortinas no mediador
-mediator.set_lights(lights)
-mediator.set_curtains(curtains)
-
-# Interação entre objetos usando o mediador
-lights.adjust("on")
-curtains.adjust("open")
-```
-
-Você pode testar esse código aqui: [Link](https://colab.research.google.com/drive/1-WNX3HTC5jxcd0ZFPo5r4EwDxQWJfXaa?usp=sharing)
-
-
 ### Diagrama de classes
 ```mermaid
 classDiagram
@@ -157,6 +77,110 @@ classDiagram
 ```
 
 
+### Definição do Mediador:
+
+O mediador é o centro de comunicação. Ele coordena como as luzes e as cortinas devem reagir quando o usuário interage com um dos dispositivos.
+
+```python
+class Mediator:
+    def __init__(self):
+        # Inicializa as variáveis que armazenam as referências dos objetos 'lights' e 'curtains'.
+        self.lights = None
+        self.curtains = None
+
+    def set_lights(self, lights):
+        # Define o objeto 'lights' no mediador. Isso permite que o mediador manipule o estado das luzes.
+        self.lights = lights
+
+    def set_curtains(self, curtains):
+        # Define o objeto 'curtains' no mediador. Isso permite que o mediador manipule o estado das cortinas.
+        self.curtains = curtains
+
+    def adjust_lights(self, state):
+        # Ajusta o estado das luzes com base no parâmetro 'state'.
+        # Se o estado for 'on', liga as luzes, caso contrário, desliga.
+        if state == "on":
+            self.lights.turn_on()
+        else:
+            self.lights.turn_off()
+
+    def adjust_curtains(self, state):
+        # Ajusta o estado das cortinas com base no parâmetro 'state'.
+        # Se o estado for 'open', abre as cortinas, caso contrário, fecha.
+        if state == "open":
+            self.curtains.open()
+        else:
+            self.curtains.close()
+```
+
+
+### Definição dos colegas luz e cortina
+
+```python
+class Lights:
+    def __init__(self, mediator):
+        # O objeto 'Lights' recebe o mediador ao ser criado e armazena essa referência para interagir com ele.
+        self.mediator = mediator
+
+    def turn_on(self):
+        # Simula o processo de ligar as luzes, imprimindo uma mensagem na tela.
+        print("Lights are now ON")
+
+    def turn_off(self):
+        # Simula o processo de desligar as luzes, imprimindo uma mensagem na tela.
+        print("Lights are now OFF")
+
+    def adjust(self, state):
+        # Quando o usuário quer ajustar as luzes, ele chama este método.
+        # Ao invés de ajustar diretamente o estado, ele delega o controle para o mediador.
+        self.mediator.adjust_lights(state)
+
+
+class Curtains:
+    def __init__(self, mediator):
+        # O objeto 'Curtains' recebe o mediador ao ser criado e armazena essa referência para interagir com ele.
+        self.mediator = mediator
+
+    def open(self):
+        # Simula o processo de abrir as cortinas, imprimindo uma mensagem na tela.
+        print("Curtains are now OPEN")
+
+    def close(self):
+        # Simula o processo de fechar as cortinas, imprimindo uma mensagem na tela.
+        print("Curtains are now CLOSED")
+
+    def adjust(self, state):
+        # Quando o usuário quer ajustar as cortinas, ele chama este método.
+        # Ao invés de ajustar diretamente o estado, ele delega o controle para o mediador.
+        self.mediator.adjust_curtains(state)
+```
+
+### Exemplo de interação entre objetos e mediador
+
+```python
+# Criação do mediador
+
+mediator = Mediator()
+
+# Criação das luzes e cortinas, passando o mediador para que eles possam interagir com ele
+lights = Lights(mediator)  # As luzes são associadas ao mediador
+curtains = Curtains(mediator)  # As cortinas também são associadas ao mediador
+
+# Registrando as luzes e cortinas no mediador para que o mediador saiba de sua existência
+mediator.set_lights(lights)  # O mediador agora tem uma referência para as luzes
+mediator.set_curtains(curtains)  # O mediador agora tem uma referência para as cortinas
+
+# Interação entre objetos usando o mediador
+lights.adjust("on")  # O usuário deseja ligar as luzes
+lights.adjust("off")  # O usuário deseja apagar as luzes
+curtains.adjust("open")  # O usuário deseja abrir as cortinas
+curtains.adjust("close")  # O usuário deseja fechar as cortinas
+
+```
+
+Você pode testar esse código aqui: [Link para Google Colab](https://colab.research.google.com/drive/1-WNX3HTC5jxcd0ZFPo5r4EwDxQWJfXaa?usp=sharing)
+
+
 ## Conclusões
 
 O padrão Mediator é uma solução eficaz para sistemas que exigem comunicação entre diversos componentes. Ao centralizar a interação entre os objetos em um único mediador, ele reduz o [acoplamento](https://pt.wikipedia.org/wiki/Acoplamento_(programa%C3%A7%C3%A3o_de_computadores)#:~:text=Em%20engenharia%20de%20software%2C%20acoplamento,for%C3%A7a%20das%20rela%C3%A7%C3%B5es%20entre%20m%C3%B3dulos.) entre eles, tornando o sistema mais modular e fácil de manter. 
@@ -171,3 +195,8 @@ Esse padrão é particularmente útil em cenários onde objetos precisam coorden
 2. **Medium**. *Design Pattern — Mediator*. Disponível em: [https://medium.com/qualyteam-engineering/design-pattern-mediator-6b4722b5a1ce](https://medium.com/qualyteam-engineering/design-pattern-mediator-6b4722b5a1ce).
 
 3. **Refactoring Guru**. *Mediator Pattern*. Disponível em: [https://refactoring.guru/design-patterns/mediator](https://refactoring.guru/design-patterns/mediator).
+
+
+## Autor
+
+Maurício Darabas Ronzani [github.com/maudarabas](https://github.com/maudarabas)
