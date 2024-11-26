@@ -199,4 +199,4 @@ Esse padrão é particularmente útil em cenários onde objetos precisam coorden
 
 ## Autor
 
-Maurício Darabas Ronzani [github.com/maudarabas](https://github.com/maudarabas)
+Maurício Darabas Ronzani
