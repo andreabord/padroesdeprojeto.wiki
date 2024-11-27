@@ -14,6 +14,20 @@ Você precisa implementar objetos que precisam de muitos recursos, mas você nã
 
 ### Descrição da resolução:
 Desenvolver um substituto, ou proxy, objeto que: instancia o objeto real na primeira vez que o cliente faz uma solicitação de proxy, lembra a identidade desse objeto real, e então redireciona a requisição para o objeto real. Então todas as requisições subsequentes são simplesmente redirecionadas diretamente para o objeto real encapsulado.
+## Diagrama de Classes
+
+'![Diagrama de Classes do Padrão Proxy](https://upload.wikimedia.org/wikipedia/commons/b/bc/Proxy.png)'
+
+### Explicação do Diagrama
+
+- **Subject**: Interface comum para `RealSubject` e `Proxy`. No nosso exemplo, é a interface `Image`.'
+
+- **RealSubject**: Objeto real que o proxy representa. No exemplo, é a classe `RealImage`.'
+
+- **Proxy**: Classe que controla o acesso ao `RealSubject`. No exemplo, é a classe `ProxyImage`.'
+
+- **Client**: Classe que interage com o `Subject`. No exemplo, é a classe `ProxyPatternDemo`.'
+
 
 ### Código Fonte:
 Image
@@ -68,6 +82,7 @@ Proxy Pattern
        }
      }
 
+
 ### Explicação do Código
 
 - **Interface `Image`**: Define o método `display()`, que será implementado tanto pela `RealImage` quanto pela `ProxyImage`.'
@@ -78,21 +93,8 @@ Proxy Pattern
 
 - **Classe `ProxyPatternDemo`**: Demonstra o uso do padrão Proxy. Cria uma instância de `ProxyImage` e chama o método `display` duas vezes. Na primeira chamada, a imagem é carregada do disco; na segunda, a imagem já está carregada, então não há necessidade de carregá-la novamente.'
 
-## Diagrama de Classes
 
-'![Diagrama de Classes do Padrão Proxy](https://upload.wikimedia.org/wikipedia/commons/b/bc/Proxy.png)'
 
-### Explicação do Diagrama
-
-- **Subject**: Interface comum para `RealSubject` e `Proxy`. No nosso exemplo, é a interface `Image`.'
-
-- **RealSubject**: Objeto real que o proxy representa. No exemplo, é a classe `RealImage`.'
-
-- **Proxy**: Classe que controla o acesso ao `RealSubject`. No exemplo, é a classe `ProxyImage`.'
-
-- **Client**: Classe que interage com o `Subject`. No exemplo, é a classe `ProxyPatternDemo`.'
-
-'
 ## Conclusão
 
 O padrão de projeto **Proxy** é uma ferramenta poderosa no desenvolvimento de software, permitindo o controle de acesso e a gestão eficiente de recursos ao interpor uma camada intermediária entre o cliente e o objeto real. Sua aplicação é especialmente útil em cenários que exigem:
