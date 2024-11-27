@@ -16,7 +16,7 @@ Você precisa implementar objetos que precisam de muitos recursos, mas você nã
 Desenvolver um substituto, ou proxy, objeto que: instancia o objeto real na primeira vez que o cliente faz uma solicitação de proxy, lembra a identidade desse objeto real, e então redireciona a requisição para o objeto real. Então todas as requisições subsequentes são simplesmente redirecionadas diretamente para o objeto real encapsulado.
 ## Diagrama de Classes
 
-'![Diagrama de Classes do Padrão Proxy](https://upload.wikimedia.org/wikipedia/commons/b/bc/Proxy.png)'
+![Diagrama de Classes do Padrão Proxy](https://upload.wikimedia.org/wikipedia/commons/b/bc/Proxy.png)
 
 ### Explicação do Diagrama
 
