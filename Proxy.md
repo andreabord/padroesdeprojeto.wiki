@@ -1,5 +1,3 @@
-## Alexis e Pedro Henrique - Proxy
-
 # Proxy
 
 ### O que é o Proxy?
@@ -69,5 +67,52 @@ Proxy Pattern
           image.display();
        }
      }
-### Diagrama de Classes
-![](https://upload.wikimedia.org/wikipedia/commons/b/bc/Proxy.png)
+
+### Explicação do Código
+
+- **Interface `Image`**: Define o método `display()`, que será implementado tanto pela `RealImage` quanto pela `ProxyImage`.'
+
+- **Classe `RealImage`**: Implementa a interface `Image` e representa a imagem real que será carregada do disco. O método `loadFromDisk` simula o carregamento da imagem, e o método `display` exibe o nome da imagem.'
+
+- **Classe `ProxyImage`**: Também implementa a interface `Image` e atua como um substituto para `RealImage`. Ela contém uma referência à `RealImage` e, no método `display`, verifica se a imagem real já foi carregada. Se não, instancia `RealImage` e delega a chamada do método `display` para ela.'
+
+- **Classe `ProxyPatternDemo`**: Demonstra o uso do padrão Proxy. Cria uma instância de `ProxyImage` e chama o método `display` duas vezes. Na primeira chamada, a imagem é carregada do disco; na segunda, a imagem já está carregada, então não há necessidade de carregá-la novamente.'
+
+## Diagrama de Classes
+
+'![Diagrama de Classes do Padrão Proxy](https://upload.wikimedia.org/wikipedia/commons/b/bc/Proxy.png)'
+
+### Explicação do Diagrama
+
+- **Subject**: Interface comum para `RealSubject` e `Proxy`. No nosso exemplo, é a interface `Image`.'
+
+- **RealSubject**: Objeto real que o proxy representa. No exemplo, é a classe `RealImage`.'
+
+- **Proxy**: Classe que controla o acesso ao `RealSubject`. No exemplo, é a classe `ProxyImage`.'
+
+- **Client**: Classe que interage com o `Subject`. No exemplo, é a classe `ProxyPatternDemo`.'
+
+'
+## Conclusão
+
+O padrão de projeto **Proxy** é uma ferramenta poderosa no desenvolvimento de software, permitindo o controle de acesso e a gestão eficiente de recursos ao interpor uma camada intermediária entre o cliente e o objeto real. Sua aplicação é especialmente útil em cenários que exigem:
+
+- **Controle de Acesso**: Restringindo o uso de determinados recursos a usuários autorizados.
+- **Carregamento Sob Demanda**: Adiando a criação de objetos pesados até que sejam realmente necessários.
+- **Caching**: Armazenando resultados para reutilização futura, melhorando o desempenho.
+- **Registro de Atividades**: Monitorando e registrando ações para auditoria ou análise.
+- **Comunicação Remota**: Facilitando a interação com objetos em diferentes endereços ou sistemas.
+
+Ao implementar o Proxy, é possível adicionar funcionalidades ou condições específicas sem a necessidade de modificar o código do objeto real, promovendo uma arquitetura mais flexível e modular.
+
+ 
+## Referências
+
+- [Proxy - refactoring.guru](https://refactoring.guru/pt-br/design-patterns/proxy)
+- [Proxy (padrões de projeto) – Wikipédia, a enciclopédia livre](https://pt.wikipedia.org/wiki/Proxy_%28padr%C3%B5es_de_projeto%29)
+- [Padrão de Projeto Proxy em .NET - DevMedia](https://www.devmedia.com.br/padrao-de-projeto-proxy-em-net/22183)
+
+## Autores
+
+- Alexis
+- Pedro Henrique
