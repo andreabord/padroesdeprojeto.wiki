@@ -146,7 +146,7 @@ No código acima, o código de enviar corações aos seus amigos foi adicionado 
 
 ### Diagrama de Classes do Exemplo Simples
 
-![Decorator drawio (2)](https://github.com/user-attachments/assets/70a33d1e-85b0-495b-b936-97dcb28d1748)
+![Decorator2 drawio](https://github.com/user-attachments/assets/bdd65f97-2433-42a8-8263-bd616a63303c)
 
 ## Conclusão
 
