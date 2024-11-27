@@ -20,13 +20,13 @@ Desenvolver um substituto, ou proxy, objeto que: instancia o objeto real na prim
 
 ### Explicação do Diagrama
 
-- **Subject**: Interface comum para `RealSubject` e `Proxy`. No nosso exemplo, é a interface `Image`.'
+- **Subject**: Interface comum para `RealSubject` e `Proxy`. No nosso exemplo, é a interface `Image`.
 
-- **RealSubject**: Objeto real que o proxy representa. No exemplo, é a classe `RealImage`.'
+- **RealSubject**: Objeto real que o proxy representa. No exemplo, é a classe `RealImage`.
 
-- **Proxy**: Classe que controla o acesso ao `RealSubject`. No exemplo, é a classe `ProxyImage`.'
+- **Proxy**: Classe que controla o acesso ao `RealSubject`. No exemplo, é a classe `ProxyImage`.
 
-- **Client**: Classe que interage com o `Subject`. No exemplo, é a classe `ProxyPatternDemo`.'
+- **Client**: Classe que interage com o `Subject`. No exemplo, é a classe `ProxyPatternDemo`.
 
 
 ### Código Fonte:
@@ -85,13 +85,13 @@ Proxy Pattern
 
 ### Explicação do Código
 
-- **Interface `Image`**: Define o método `display()`, que será implementado tanto pela `RealImage` quanto pela `ProxyImage`.'
+- **Interface `Image`**: Define o método `display()`, que será implementado tanto pela `RealImage` quanto pela `ProxyImage`.
 
 - **Classe `RealImage`**: Implementa a interface `Image` e representa a imagem real que será carregada do disco. O método `loadFromDisk` simula o carregamento da imagem, e o método `display` exibe o nome da imagem.'
 
-- **Classe `ProxyImage`**: Também implementa a interface `Image` e atua como um substituto para `RealImage`. Ela contém uma referência à `RealImage` e, no método `display`, verifica se a imagem real já foi carregada. Se não, instancia `RealImage` e delega a chamada do método `display` para ela.'
+- **Classe `ProxyImage`**: Também implementa a interface `Image` e atua como um substituto para `RealImage`. Ela contém uma referência à `RealImage` e, no método `display`, verifica se a imagem real já foi carregada. Se não, instancia `RealImage` e delega a chamada do método `display` para ela.
 
-- **Classe `ProxyPatternDemo`**: Demonstra o uso do padrão Proxy. Cria uma instância de `ProxyImage` e chama o método `display` duas vezes. Na primeira chamada, a imagem é carregada do disco; na segunda, a imagem já está carregada, então não há necessidade de carregá-la novamente.'
+- **Classe `ProxyPatternDemo`**: Demonstra o uso do padrão Proxy. Cria uma instância de `ProxyImage` e chama o método `display` duas vezes. Na primeira chamada, a imagem é carregada do disco; na segunda, a imagem já está carregada, então não há necessidade de carregá-la novamente.
 
 
 
