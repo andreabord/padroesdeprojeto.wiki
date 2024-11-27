@@ -87,7 +87,7 @@ Proxy Pattern
 
 - **Interface `Image`**: Define o método `display()`, que será implementado tanto pela `RealImage` quanto pela `ProxyImage`.
 
-- **Classe `RealImage`**: Implementa a interface `Image` e representa a imagem real que será carregada do disco. O método `loadFromDisk` simula o carregamento da imagem, e o método `display` exibe o nome da imagem.'
+- **Classe `RealImage`**: Implementa a interface `Image` e representa a imagem real que será carregada do disco. O método `loadFromDisk` simula o carregamento da imagem, e o método `display` exibe o nome da imagem.
 
 - **Classe `ProxyImage`**: Também implementa a interface `Image` e atua como um substituto para `RealImage`. Ela contém uma referência à `RealImage` e, no método `display`, verifica se a imagem real já foi carregada. Se não, instancia `RealImage` e delega a chamada do método `display` para ela.
 
