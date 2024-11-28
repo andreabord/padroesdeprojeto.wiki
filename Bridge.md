@@ -13,8 +13,11 @@ Imagem de estrutura do padrão bridge:
 ![Bridge](https://github.com/user-attachments/assets/0595fb50-758d-48bf-b28e-130eca8ed8ad)
 
  **Abstraction:**   Define a interface de alto nível e mantém uma referência ao objeto Implementor.
+
  **RefinedAbstraction:**   Extende a Abstraction e implementa detalhes adicionais.
+
  **Implementor:**   Define a interface para todas as implementações.
+
  **ConcreteImplementor:**   Implementa a interface Implementor.
 
 ### Exemplo código-fonte que desenha formas em diferentes APIs gráficas:
