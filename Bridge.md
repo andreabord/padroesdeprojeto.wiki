@@ -116,4 +116,4 @@ Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides. Padrão do projeto “
 
 [Link do texto de apoio](https://refactoring.guru/pt-br/design-patterns/bridge)
 
-# Ebenezer Pedro & André Gaspar
+## Ebenezer Pedro & André Gaspar
